@@ -26,7 +26,9 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | Email sign-up | ✅ Works end to end, no duplicates, works with multiple Google accounts |
 | Google Search Console | ✅ Domain verified (auto, via existing TXT), sitemap submitted, indexing requested |
 | Old Google Sites page | To unpublish (nothing points to it anymore) |
-| Test rows in sign-up sheet | To delete (`asdf@aol.com`) |
+| Test rows in sign-up sheet | ✅ Deleted Nov 30 |
+| Sign-up hardening (Nov 30) | ✅ Backend stores values as plain text (no formula injection), Source fixed to `clickto3d.com`; redeployed as new version, same URL, tested |
+| Small phones (Nov 30) | ✅ ClickToSection heading 40px under 380px wide (no sideways scroll at 320px) |
 
 `clicktosection/` holds the ClickToSection privacy policy and favicon; `images/clicktosection-og.jpg` is its original
 graphic (with title) and `images/clicktosection-2d-to-section.jpg` the cropped version used on the home page.
@@ -204,7 +206,6 @@ The owner deliberately does **not** want to mention Google Sheets, who has acces
 - [ ] Watch Search Console for "clickto3d" impressions.
 
 - [ ] Unpublish old Google Sites page (sites.google.com/view/clickto3d-com).
-- [ ] Delete test rows from the sign-up sheet.
 - [ ] Optional: verify domain in GitHub account (profile → Settings → Pages → Add a domain; one TXT record in Jetserver).
 - [ ] Optional: domain email (e.g. updates@clickto3d.com) before larger email campaigns.
 - [ ] Optional: short demo GIF/video; Hebrew version for Israeli campaign.
