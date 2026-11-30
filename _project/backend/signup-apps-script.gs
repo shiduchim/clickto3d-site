@@ -25,7 +25,11 @@ function doPost(e) {
     const sameId = rows.some(r => r[4] === id);
     const sameEmail = rows.some(r => String(r[1]).toLowerCase() === email);
     if (!sameId && !sameEmail) {
-      sh.appendRow([new Date(), email, String(p.source || 'clickto3d.com').slice(0, 60), 'subscribed', id]);
+      // Email and ID are stored as plain text, so a value starting with = can never run as a formula.
+      // Source is fixed (never taken from the request).
+      const row = sh.getLastRow() + 1;
+      sh.getRange(row, 2, 1, 4).setNumberFormat('@');
+      sh.getRange(row, 1, 1, 5).setValues([[new Date(), email, 'clickto3d.com', 'subscribed', id]]);
     } else if (!sameId && sameEmail) {
       // already subscribed: remember this ID too so the confirmation check succeeds
       PropertiesService.getScriptProperties().setProperty('id_' + id, '1');
