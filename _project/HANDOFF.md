@@ -9,7 +9,7 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 
 ---
 
-## 1. Current state (Nov 27, 2026)
+## 1. Current state (Nov 30, 2026)
 
 | Item | Status |
 |---|---|
@@ -171,6 +171,7 @@ line up. Dark mode follows the visitor's system setting (`prefers-color-scheme`)
 1. Never host user-facing pages on Apps Script (multi-Google-account "Sorry, unable to open the file at this time").
 2. `POST` with `Content-Type: text/plain` and `credentials: 'omit'` — no cookies, no CORS preflight.
 3. Unique ID per submission, reused on retry.
+   Backend writes rows as plain text (`setNumberFormat('@')`) and fixes Source to `clickto3d.com` — never `appendRow` raw request values (formula injection).
 4. Show success only after the server confirms. If the response can't be read, check `?check=<id>` up to 3 times.
 5. Separate "unknown" ("We couldn't confirm… Click Notify me again. It won't add you twice.") from "failed".
 6. Opening the `/exec` URL directly in a multi-account browser can show the Google error — expected, doesn't affect visitors.

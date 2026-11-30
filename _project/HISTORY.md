@@ -131,6 +131,15 @@ Refinements to C, in order:
 - Speed: PageSpeed Insights mobile 100/100/100/100 (LCP 1.2 s, CLS 0). Possible phone-sized images would save only
   ~0.1 s — left as is.
 
+## 6d. Final review (Nov 30, 2026)
+
+- Full review of code, logic and UI (all pages, light/dark, widths 320–1024).
+- Sign-up backend: request values went into the sheet raw, so a value starting with `=` could become a formula
+  (e.g. IMPORTDATA leaking the list). Fixed: email/source/status/ID stored as plain text, Source fixed. Owner pasted
+  the new code, redeployed as New version (same URL) and tested; test rows deleted.
+- Phones 320px wide: "Plan to section." overflowed by 18px → 40px under 380px. Live.
+- Everything else checked fine (retry/confirm logic, canonicals, sitemap, links, dark mode).
+
 ## 7. Related projects (not in this repo)
 
 - **ClickCRM** — private sales CRM (GitHub Pages frontend + Apps Script/Sheets backend in clickto3d@gmail.com,

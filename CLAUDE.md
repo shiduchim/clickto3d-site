@@ -35,7 +35,7 @@ Owner: Eliyahu (BIM designer, builds Revit tools). Support email: clickto3d@gmai
 - Header: logo + "ClickTo3D" on the left, small grey "ב״ה" on the right. All sections share max-width 1280px so edges line up.
 - Keep text minimal: no marketing fluff, no FAQ, no settings section, no ↗ arrows on buttons.
 - Hero: "Plan to 3D. / One click.", one sentence ("ClickTo3D is a free Revit add-in. Click any spot in a plan and a focused 3D view opens right there."), "Get it free on Autodesk App Store" button, "Approved by Autodesk · Autodesk App Store" badge, "Free · Revit 2024 · 2025 · 2026 · 2027".
-- ClickToSection section (below ClickTo3D, separated by a thin line, same layout and same filled button): "Plan to section." / "Click and pull." (68px so it stays on one line; 44px on phones), "ClickToSection is a free Revit add-in. Click a point in a plan, pull the mouse the way you want to look, and a section opens right there.", "Get it free on Autodesk App Store", Approved badge, "Free · Revit 2024 · 2025 · 2026 · 2027"; ribbon bar: "Launch from the Add-Ins ribbon. Esc or right-click cancels. / In Settings you can change the section size, units and the direction marker."
+- ClickToSection section (below ClickTo3D, separated by a thin line, same layout and same filled button): "Plan to section." / "Click and pull." (68px so it stays on one line; 44px on phones, 40px under 380px), "ClickToSection is a free Revit add-in. Click a point in a plan, pull the mouse the way you want to look, and a section opens right there.", "Get it free on Autodesk App Store", Approved badge, "Free · Revit 2024 · 2025 · 2026 · 2027"; ribbon bar: "Launch from the Add-Ins ribbon. Esc or right-click cancels. / In Settings you can change the section size, units and the direction marker."
 - Under the graphic: boxed bar with the real-proportion ribbon button (icon, "ClickTo3D", small centered ▼) + text: "Launch from the Add-Ins ribbon, a hotkey, or a programmed mouse button. In Settings you can change the default box size and 3D view name."
 - "Get notified about new apps": heading, email box and button grouped together on the left.
 - Footer: © 2026 ClickTo3D · clickto3d@gmail.com · Autodesk App Store (publisher profile) · one "Privacy" link → `/privacy`.
@@ -50,6 +50,7 @@ Owner: Eliyahu (BIM designer, builds Revit tools). Support email: clickto3d@gmai
   - Never host user-facing pages on Apps Script (multi-Google-account "Sorry, unable to open the file" error).
   - POST with `text/plain` body and `credentials: 'omit'`; read the real response.
   - Unique ID per submission, reused on retry → no duplicates.
+  - Backend writes values as plain text with a fixed Source — never put raw request values into the sheet.
   - Show success only after the server confirms; bounded `?check=ID` fallback; separate "unknown" from "failed".
   - Opening the /exec URL directly in a multi-account browser can fail — expected, doesn't affect the site.
 
