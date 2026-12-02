@@ -1,18 +1,27 @@
-/* Shabbat and Yom Tov mode, Israel time: closed from Friday 12:00 to Saturday 24:00,
-   and from 12:00 the day before each Yom Tov until 24:00 at the end of it.
+/* Shabbat and Yom Tov mode, Israel time and Israel dates:
+   - Shabbat: closed Friday 12:00 to Saturday 24:00.
+   - Yom Tov: closed from 12:00 the day before until 24:00 at the end of it.
+   - Whole day (00:00-24:00): Chol Hamoed, Purim, Tisha B'Av (days work brings no blessing).
    Loaded in <head> on every page so nothing flashes before it closes.
    Search-engine crawlers still see the normal page (so Google keeps the real content).
-   Preview any time with ?shabbat=1 (Shabbat) or ?shabbat=rh / yk / sukkot / shemini / pesach / shavuot */
+   Preview any time with ?shabbat=1 (Shabbat) or ?shabbat=rh / yk / sukkot / shemini / pesach / shavuot /
+   cmsukkot / cmpesach / purim / tishabav */
 (function () {
   var ua = navigator.userAgent || '';
   if (/bot|crawler|spider|slurp|lighthouse|facebookexternalhit/i.test(ua)) return;
-  var m = /[?&]shabbat=(1|rh|yk|sukkot|shemini|pesach|shavuot)\b/.exec(location.search);
+  var m = /[?&]shabbat=(1|rh|yk|sukkot|shemini|pesach|shavuot|cmsukkot|cmpesach|purim|tishabav)\b/.exec(location.search);
   var force = m ? (m[1] === '1' ? 'shabbat' : m[1]) : '';
 
   // Yom Tov days in Israel (Hebrew calendar): Rosh Hashana (2 days), Yom Kippur,
   // Sukkot, Shemini Atzeret, Pesach first and seventh day, Shavuot.
   var YOM_TOV = { '1 Tishri': 'rh', '2 Tishri': 'rh', '10 Tishri': 'yk', '15 Tishri': 'sukkot',
                   '22 Tishri': 'shemini', '15 Nisan': 'pesach', '21 Nisan': 'pesach', '6 Sivan': 'shavuot' };
+
+  // Whole-day closures (no "from noon the day before").
+  var DAYS = { '14 Adar': 'purim', '14 Adar II': 'purim' };
+  var d;
+  for (d = 16; d <= 21; d++) DAYS[d + ' Tishri'] = 'cmsukkot';   // incl. Hoshana Rabba
+  for (d = 16; d <= 20; d++) DAYS[d + ' Nisan'] = 'cmpesach';
 
   function israelParts(date, opts, locale) {
     opts.timeZone = 'Asia/Jerusalem';
@@ -21,9 +30,16 @@
     for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
     return o;
   }
-  function isYomTov(date) {
+  function hebrewDate(date) {
     var h = israelParts(date, { month: 'long', day: 'numeric' }, 'en-u-ca-hebrew');
-    return YOM_TOV[h.day + ' ' + h.month] || '';
+    return h.day + ' ' + h.month;
+  }
+  function isYomTov(date) { return YOM_TOV[hebrewDate(date)] || ''; }
+  function wholeDay(date, weekday) {
+    var hd = hebrewDate(date);
+    // Tisha B'Av: 9 Av, or Sunday 10 Av when 9 Av falls on Shabbat.
+    if ((hd === '9 Av' && weekday !== 'Sat') || (hd === '10 Av' && weekday === 'Sun')) return 'tishabav';
+    return DAYS[hd] || '';
   }
 
   // Returns a key of TEXT ('shabbat', 'rh', 'yk', 'sukkot', ...) or '' (open).
@@ -38,7 +54,7 @@
       var yt = isYomTov(now) || (hour >= 12 ? isYomTov(tomorrow) : '');
       if (yt) return yt;
       if ((t.weekday === 'Fri' && hour >= 12) || t.weekday === 'Sat') return 'shabbat';
-      return '';
+      return wholeDay(now, t.weekday);
     } catch (e) { return ''; }
   }
 
@@ -100,7 +116,11 @@
     sukkot: ['חג שמח', 'Good Yom Tov. The site is closed for Sukkot.'],
     shemini: ['חג שמח', 'Good Yom Tov. The site is closed for Shemini Atzeret.'],
     pesach: ['חג שמח', 'Good Yom Tov. The site is closed for Pesach.'],
-    shavuot: ['חג שמח', 'Good Yom Tov. The site is closed for Shavuot.']
+    shavuot: ['חג שמח', 'Good Yom Tov. The site is closed for Shavuot.'],
+    cmsukkot: ['מועדים לשמחה', 'Moadim LeSimcha. The site is closed for Chol Hamoed Sukkot.'],
+    cmpesach: ['מועדים לשמחה', 'Moadim LeSimcha. The site is closed for Chol Hamoed Pesach.'],
+    purim: ['פורים שמח', 'Happy Purim. The site is closed for Purim.'],
+    tishabav: ['תשעה באב', "The site is closed for Tisha B'Av."]
   };
 
   var state = '';
@@ -109,6 +129,8 @@
     if (!h || !state) return;
     h.textContent = TEXT[state][0];
     document.getElementById('shabbat-p').textContent = TEXT[state][1];
+    var svg = document.querySelector('#shabbat svg');
+    if (svg) svg.style.display = state === 'tishabav' ? 'none' : '';
   }
   function apply() {
     state = closedFor();
