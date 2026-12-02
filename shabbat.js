@@ -50,7 +50,7 @@
     '<svg width="150" height="170" viewBox="0 0 150 170" aria-hidden="true">' +
     '<g transform="translate(40,26)">' + candle + '</g>' +
     '<g transform="translate(110,26)">' + candle + '</g></svg>' +
-    '<div><h1>Shabbat Shalom</h1><p>The site is closed for Shabbat.</p></div>';
+    '<div><h1 lang="he" dir="rtl">שבת שלום</h1><p>The site is closed for Shabbat.</p></div>';
 
   function apply() {
     document.documentElement.classList.toggle('shabbat', isShabbat());
