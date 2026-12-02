@@ -1,16 +1,16 @@
 /* Shabbat and Yom Tov mode, Israel time and Israel dates:
    - Shabbat: closed Friday 12:00 to Saturday 24:00.
    - Yom Tov: closed from 12:00 the day before until 24:00 at the end of it.
-   - Whole day (00:00-24:00): Chol Hamoed, Purim, Tisha B'Av (days work brings no blessing).
+   - Whole day (00:00-24:00): Chol Hamoed, Purim, Shushan Purim, Tisha B'Av (days work brings no blessing).
    Days melacha is allowed get a white page; Tisha B'Av shows a Western Wall photo.
    Loaded in <head> on every page so nothing flashes before it closes.
    Search-engine crawlers still see the normal page (so Google keeps the real content).
    Preview any time with ?shabbat=1 (Shabbat) or ?shabbat=rh / yk / sukkot / shemini / pesach / shavuot /
-   cmsukkot / cmpesach / purim / tishabav */
+   cmsukkot / cmpesach / purim / shushan / tishabav */
 (function () {
   var ua = navigator.userAgent || '';
   if (/bot|crawler|spider|slurp|lighthouse|facebookexternalhit/i.test(ua)) return;
-  var m = /[?&]shabbat=(1|rh|yk|sukkot|shemini|pesach|shavuot|cmsukkot|cmpesach|purim|tishabav)\b/.exec(location.search);
+  var m = /[?&]shabbat=(1|rh|yk|sukkot|shemini|pesach|shavuot|cmsukkot|cmpesach|purim|shushan|tishabav)\b/.exec(location.search);
   var force = m ? (m[1] === '1' ? 'shabbat' : m[1]) : '';
 
   // Yom Tov days in Israel (Hebrew calendar): Rosh Hashana (2 days), Yom Kippur,
@@ -19,7 +19,7 @@
                   '22 Tishri': 'shemini', '15 Nisan': 'pesach', '21 Nisan': 'pesach', '6 Sivan': 'shavuot' };
 
   // Whole-day closures (no "from noon the day before").
-  var DAYS = { '14 Adar': 'purim', '14 Adar II': 'purim' };
+  var DAYS = { '14 Adar': 'purim', '14 Adar II': 'purim', '15 Adar': 'shushan', '15 Adar II': 'shushan' };
   var d;
   for (d = 16; d <= 21; d++) DAYS[d + ' Tishri'] = 'cmsukkot';   // incl. Hoshana Rabba
   for (d = 16; d <= 20; d++) DAYS[d + ' Nisan'] = 'cmpesach';
@@ -75,7 +75,8 @@
     '#shabbat.candles #sb-candles,#shabbat.mikdash #sb-mikdash{display:block}' +
     // Purim: colourful letters
     '#shabbat-h.purim span{display:inline-block}' +
-    '#shabbat-h.purim{font-size:52px;font-weight:700}';
+    '#shabbat-h.purim{font-size:52px;font-weight:700}' +
+    '@media (max-width:480px){#shabbat-h.purim{font-size:38px!important}}';
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -123,7 +124,8 @@
     '<g transform="translate(145,110)">' + candle + '</g></svg>' + MIKDASH +
     '<div><h1 lang="he" dir="rtl" id="shabbat-h"></h1><p id="shabbat-p"></p></div>';
   // Days melacha is allowed: white page, black text, no candles.
-  var LIGHT = ['cmsukkot', 'cmpesach', 'purim', 'tishabav'];
+  var LIGHT = ['cmsukkot', 'cmpesach', 'purim', 'shushan', 'tishabav'];
+  var FUN = ['purim', 'shushan'];
   var TEXT = {
     shabbat: ['שבת שלום', 'The site is closed for Shabbat.'],
     rh: ['שנה טובה', 'Shana Tova. The site is closed for Rosh Hashana.'],
@@ -135,6 +137,7 @@
     cmsukkot: ['מועדים לשמחה', 'Moadim LeSimcha. The site is closed for Chol Hamoed Sukkot.'],
     cmpesach: ['מועדים לשמחה', 'Moadim LeSimcha. The site is closed for Chol Hamoed Pesach.'],
     purim: ['פורים שמח', 'Happy Purim. The site is closed for Purim.'],
+    shushan: ['שושן פורים שמח', 'Happy Shushan Purim. The site is closed for Shushan Purim.'],
     tishabav: ['תשעה באב', "The site is closed for Tisha B'Av."]
   };
 
@@ -145,14 +148,15 @@
     var light = LIGHT.indexOf(state) !== -1;
     var box = document.getElementById('shabbat');
     box.className = (light ? 'light' : 'candles') + (state === 'tishabav' ? ' mikdash' : '');
-    h.className = state === 'purim' ? 'purim' : '';
+    var fun = FUN.indexOf(state) !== -1;
+    h.className = fun ? 'purim' : '';
     if (state === 'tishabav') {
       var img = document.getElementById('sb-mikdash');
       if (img && !img.getAttribute('src')) img.setAttribute('src', '/images/western-wall.jpg');
     }
-    if (state === 'purim') {
+    if (fun) {
       var cols = ['#E5484D', '#F5A524', '#2BA84A', '#3B82F6', '#8E4EC6', '#E5489C'];
-      var txt = TEXT.purim[0], out = '';
+      var txt = TEXT[state][0], out = '';
       for (var i = 0, k = 0; i < txt.length; i++) {
         if (txt[i] === ' ') { out += ' '; continue; }
         var rot = (k % 2 ? 6 : -6), dy = (k % 2 ? 4 : -4);
