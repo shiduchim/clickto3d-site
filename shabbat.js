@@ -1,25 +1,45 @@
-/* Shabbat mode: the site is closed from Friday 12:00 to Saturday 24:00, Israel time.
+/* Shabbat and Yom Tov mode, Israel time: closed from Friday 12:00 to Saturday 24:00,
+   and from 12:00 the day before each Yom Tov until 24:00 at the end of it.
    Loaded in <head> on every page so nothing flashes before it closes.
    Search-engine crawlers still see the normal page (so Google keeps the real content).
-   Preview any time with ?shabbat=1 */
+   Preview any time with ?shabbat=1 (Shabbat), ?shabbat=yomtov, ?shabbat=rh or ?shabbat=yk */
 (function () {
   var ua = navigator.userAgent || '';
   if (/bot|crawler|spider|slurp|lighthouse|facebookexternalhit/i.test(ua)) return;
-  var force = /[?&]shabbat=1\b/.test(location.search);
+  var m = /[?&]shabbat=(1|yomtov|rh|yk)\b/.exec(location.search);
+  var force = m ? (m[1] === '1' ? 'shabbat' : m[1]) : '';
 
-  function isShabbat() {
-    if (force) return true;
+  // Yom Tov days in Israel (Hebrew calendar): Rosh Hashana (2 days), Yom Kippur,
+  // Sukkot, Shemini Atzeret, Pesach first and seventh day, Shavuot.
+  var YOM_TOV = { '1 Tishri': 'rh', '2 Tishri': 'rh', '10 Tishri': 'yk', '15 Tishri': 'yomtov',
+                  '22 Tishri': 'yomtov', '15 Nisan': 'yomtov', '21 Nisan': 'yomtov', '6 Sivan': 'yomtov' };
+
+  function israelParts(date, opts, locale) {
+    opts.timeZone = 'Asia/Jerusalem';
+    var parts = new Intl.DateTimeFormat(locale || 'en-US', opts).formatToParts(date);
+    var o = {};
+    for (var i = 0; i < parts.length; i++) o[parts[i].type] = parts[i].value;
+    return o;
+  }
+  function isYomTov(date) {
+    var h = israelParts(date, { month: 'long', day: 'numeric' }, 'en-u-ca-hebrew');
+    return YOM_TOV[h.day + ' ' + h.month] || '';
+  }
+
+  // Returns 'rh', 'yk', 'yomtov', 'shabbat' or '' (open).
+  // Closed from 12:00 the day before until 24:00 at the end of the day, Israel time.
+  function closedFor() {
+    if (force) return force;
     try {
-      var parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'Asia/Jerusalem', weekday: 'short', hour: 'numeric', hourCycle: 'h23'
-      }).formatToParts(new Date());
-      var day = '', hour = 0;
-      for (var i = 0; i < parts.length; i++) {
-        if (parts[i].type === 'weekday') day = parts[i].value;
-        if (parts[i].type === 'hour') hour = parseInt(parts[i].value, 10);
-      }
-      return (day === 'Fri' && hour >= 12) || day === 'Sat';
-    } catch (e) { return false; }
+      var now = new Date();
+      var t = israelParts(now, { weekday: 'short', hour: 'numeric', hourCycle: 'h23' });
+      var hour = parseInt(t.hour, 10);
+      var tomorrow = new Date(now.getTime() + 24 * 3600 * 1000);
+      var yt = isYomTov(now) || (hour >= 12 ? isYomTov(tomorrow) : '');
+      if (yt) return yt;
+      if ((t.weekday === 'Fri' && hour >= 12) || t.weekday === 'Sat') return 'shabbat';
+      return '';
+    } catch (e) { return ''; }
   }
 
   var css =
@@ -72,10 +92,25 @@
     '</linearGradient><radialGradient id="sb-glow"><stop offset="0" stop-color="#F6D37A" stop-opacity="0.35"/><stop offset="1" stop-color="#F6D37A" stop-opacity="0"/></radialGradient></defs>' +
     '<g transform="translate(55,110)">' + candle + '</g>' +
     '<g transform="translate(145,110)">' + candle + '</g></svg>' +
-    '<div><h1 lang="he" dir="rtl">שבת שלום</h1><p>The site is closed for Shabbat.</p></div>';
+    '<div><h1 lang="he" dir="rtl" id="shabbat-h"></h1><p id="shabbat-p"></p></div>';
+  var TEXT = {
+    shabbat: ['שבת שלום', 'The site is closed for Shabbat.'],
+    yomtov: ['חג שמח', 'The site is closed for Yom Tov.'],
+    rh: ['שנה טובה', 'The site is closed for Rosh Hashana.'],
+    yk: ['גמר חתימה טובה', 'The site is closed for Yom Kippur.']
+  };
 
+  var state = '';
+  function setText() {
+    var h = document.getElementById('shabbat-h');
+    if (!h || !state) return;
+    h.textContent = TEXT[state][0];
+    document.getElementById('shabbat-p').textContent = TEXT[state][1];
+  }
   function apply() {
-    document.documentElement.classList.toggle('shabbat', isShabbat());
+    state = closedFor();
+    document.documentElement.classList.toggle('shabbat', !!state);
+    setText();
   }
   apply();
   setInterval(apply, 60000);
@@ -87,6 +122,7 @@
     d.setAttribute('role', 'main');
     d.innerHTML = html;
     document.body.appendChild(d);
+    setText();
   }
   if (document.body) addOverlay();
   else document.addEventListener('DOMContentLoaded', addOverlay);
