@@ -66,7 +66,15 @@
     "font-family:'Segoe UI',system-ui,-apple-system,sans-serif}" +
     '#shabbat h1{margin:0;font-size:44px;font-weight:600;letter-spacing:-0.02em}' +
     '#shabbat p{margin:8px 0 0;font-size:17px;color:#A8A8A8}' +
-    '@media (max-width:480px){#shabbat h1{font-size:34px!important;white-space:nowrap}}';
+    '@media (max-width:480px){#shabbat h1{font-size:34px!important;white-space:nowrap}}' +
+    // Days melacha is allowed (Chol Hamoed, Purim, Tisha B\'Av): plain white page, black text
+    'html.shabbat #shabbat.light{background:#FFFFFF;color:#1B1B1B;color-scheme:light}' +
+    '#shabbat.light p{color:#5F6368}' +
+    '#shabbat .sb-art{display:none}' +
+    '#shabbat.candles #sb-candles,#shabbat.mikdash #sb-mikdash{display:block}' +
+    // Purim: colourful letters
+    '#shabbat-h.purim span{display:inline-block}' +
+    '#shabbat-h.purim{font-size:52px;font-weight:700}';
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -100,15 +108,33 @@
     '<rect x="-31" y="160" width="62" height="5" rx="2" ' + S + '/>' +
     '<rect x="-34" y="165" width="68" height="6" rx="2.5" ' + S + '/>' +
     '</g>';
+  // Small line drawing of the Beit HaMikdash (Tisha B'Av).
+  var crenel = '';
+  for (var cx2 = 22; cx2 < 198; cx2 += 12) crenel += '<rect x="' + cx2 + '" y="94" width="6" height="6"/>';
+  var spikes = '';
+  for (var sx = 74; sx <= 146; sx += 8) spikes += '<line x1="' + sx + '" y1="30" x2="' + sx + '" y2="23"/>';
+  var MIKDASH =
+    '<svg id="sb-mikdash" class="sb-art" width="220" height="150" viewBox="0 0 220 150" aria-hidden="true">' +
+    '<g fill="#FFFFFF" stroke="#5F6368" stroke-width="2" stroke-linejoin="round">' +
+    '<rect x="54" y="55" width="16" height="45"/><rect x="150" y="55" width="16" height="45"/>' +
+    '<rect x="70" y="30" width="80" height="70"/>' +
+    '<line x1="64" y1="30" x2="156" y2="30"/>' + spikes +
+    '<path d="M100,100 V68 A10,10 0 0 1 120,68 V100"/>' +
+    '<rect x="20" y="100" width="180" height="40"/>' + crenel +
+    '<path d="M96,140 V120 A14,14 0 0 1 124,120 V140"/>' +
+    '<line x1="8" y1="140" x2="212" y2="140"/>' +
+    '</g></svg>';
   var html =
-    '<svg width="200" height="286" viewBox="0 0 200 286" aria-hidden="true">' +
+    '<svg id="sb-candles" class="sb-art" width="200" height="286" viewBox="0 0 200 286" aria-hidden="true">' +
     '<defs><linearGradient id="sb-silver" x1="0" y1="0" x2="1" y2="0">' +
     '<stop offset="0" stop-color="#7C828B"/><stop offset="0.35" stop-color="#F3F5F7"/>' +
     '<stop offset="0.55" stop-color="#C9CED4"/><stop offset="1" stop-color="#6A7079"/>' +
     '</linearGradient><radialGradient id="sb-glow"><stop offset="0" stop-color="#F6D37A" stop-opacity="0.35"/><stop offset="1" stop-color="#F6D37A" stop-opacity="0"/></radialGradient></defs>' +
     '<g transform="translate(55,110)">' + candle + '</g>' +
-    '<g transform="translate(145,110)">' + candle + '</g></svg>' +
+    '<g transform="translate(145,110)">' + candle + '</g></svg>' + MIKDASH +
     '<div><h1 lang="he" dir="rtl" id="shabbat-h"></h1><p id="shabbat-p"></p></div>';
+  // Days melacha is allowed: white page, black text, no candles.
+  var LIGHT = ['cmsukkot', 'cmpesach', 'purim', 'tishabav'];
   var TEXT = {
     shabbat: ['שבת שלום', 'The site is closed for Shabbat.'],
     rh: ['שנה טובה', 'Shana Tova. The site is closed for Rosh Hashana.'],
@@ -127,10 +153,24 @@
   function setText() {
     var h = document.getElementById('shabbat-h');
     if (!h || !state) return;
-    h.textContent = TEXT[state][0];
+    var light = LIGHT.indexOf(state) !== -1;
+    var box = document.getElementById('shabbat');
+    box.className = (light ? 'light' : 'candles') + (state === 'tishabav' ? ' mikdash' : '');
+    h.className = state === 'purim' ? 'purim' : '';
+    if (state === 'purim') {
+      var cols = ['#E5484D', '#F5A524', '#2BA84A', '#3B82F6', '#8E4EC6', '#E5489C'];
+      var txt = TEXT.purim[0], out = '';
+      for (var i = 0, k = 0; i < txt.length; i++) {
+        if (txt[i] === ' ') { out += ' '; continue; }
+        var rot = (k % 2 ? 6 : -6), dy = (k % 2 ? 4 : -4);
+        out += '<span style="color:' + cols[k % cols.length] + ';transform:translateY(' + dy + 'px) rotate(' + rot + 'deg)">' + txt[i] + '</span>';
+        k++;
+      }
+      h.innerHTML = out;
+    } else {
+      h.textContent = TEXT[state][0];
+    }
     document.getElementById('shabbat-p').textContent = TEXT[state][1];
-    var svg = document.querySelector('#shabbat svg');
-    if (svg) svg.style.display = state === 'tishabav' ? 'none' : '';
   }
   function apply() {
     state = closedFor();
