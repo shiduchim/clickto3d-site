@@ -35,12 +35,8 @@
   st.textContent = css;
   document.head.appendChild(st);
 
-  // Silver candlestick, drawn around x=0; y=0 is the top of the cup.
+  // Classic silver candlestick, drawn around x=0; y=0 is the top of the cup rim.
   var S = 'fill="url(#sb-silver)" stroke="#5E646C" stroke-width="0.8"';
-  var beads = '';
-  for (var bx = -27; bx <= 27; bx += 6) beads += '<circle cx="' + bx + '" cy="171" r="1.6" fill="#D9DDE2"/>';
-  var cupBeads = '';
-  for (var cx = -16; cx <= 16; cx += 4) cupBeads += '<circle cx="' + cx + '" cy="7" r="1.2" fill="#E9ECEF"/>';
   var candle =
     '<g>' +
     // glow + flame + wick
@@ -50,26 +46,23 @@
     '<line x1="0" y1="-73" x2="0" y2="-66" stroke="#E6E6E6" stroke-width="1.5"/>' +
     // candle
     '<rect x="-7" y="-66" width="14" height="68" rx="1.5" fill="#F4F4F4" stroke="#D0D4DA" stroke-width="1.5"/>' +
-    // scalloped drip cup
-    '<path d="M-22,1 Q-20,14 -8,17 L8,17 Q20,14 22,1 Z" ' + S + '/>' +
-    '<ellipse cx="0" cy="1" rx="22" ry="3.5" ' + S + '/>' + cupBeads +
-    // neck + knob
-    '<rect x="-4" y="17" width="8" height="5" ' + S + '/>' +
-    '<ellipse cx="0" cy="27" rx="9" ry="5.5" ' + S + '/>' +
-    // upper stem
-    '<path d="M-3,32 L-2.5,70 L2.5,70 L3,32 Z" ' + S + '/>' +
-    // urn ornament with rings
-    '<ellipse cx="0" cy="71" rx="6" ry="2" ' + S + '/>' +
-    '<path d="M-3,73 C-15,79 -15,95 -3,101 L3,101 C15,95 15,79 3,73 Z" ' + S + '/>' +
-    '<ellipse cx="0" cy="87" rx="13" ry="2.5" ' + S + '/>' +
-    '<ellipse cx="0" cy="102" rx="6" ry="2" ' + S + '/>' +
-    // lower stem with ring
-    '<path d="M-2.5,104 L-3.5,132 L3.5,132 L2.5,104 Z" ' + S + '/>' +
-    '<ellipse cx="0" cy="117" rx="7" ry="3" ' + S + '/>' +
-    // collar + bell base + foot
-    '<ellipse cx="0" cy="134" rx="10" ry="3.5" ' + S + '/>' +
-    '<path d="M-8,136 C-9,152 -24,158 -30,165 L30,165 C24,158 9,152 8,136 Z" ' + S + '/>' +
-    '<rect x="-33" y="165" width="66" height="7" rx="2" ' + S + '/>' + beads +
+    // tulip cup with flat rim
+    '<path d="M-15,2 C-15,14 -10,22 -5,25 L5,25 C10,22 15,14 15,2 Z" ' + S + '/>' +
+    '<ellipse cx="0" cy="1.5" rx="19" ry="3.5" ' + S + '/>' +
+    // short neck and collar
+    '<rect x="-4" y="25" width="8" height="3" ' + S + '/>' +
+    '<path d="M-4,28 C-8,31 -8,35 -10,39 L10,39 C8,35 8,31 4,28 Z" ' + S + '/>' +
+    '<ellipse cx="0" cy="40" rx="11" ry="2.5" ' + S + '/>' +
+    // long tapered column
+    '<path d="M-10,42 L-4.5,128 L4.5,128 L10,42 Z" ' + S + '/>' +
+    '<ellipse cx="0" cy="129" rx="6.5" ry="2" ' + S + '/>' +
+    // lower neck
+    '<path d="M-5,131 C-6,135 -7,137 -8,139 L8,139 C7,137 6,135 5,131 Z" ' + S + '/>' +
+    '<ellipse cx="0" cy="140" rx="9" ry="2" ' + S + '/>' +
+    // domed base and stepped round foot
+    '<path d="M-9,142 C-12,152 -24,156 -28,160 L28,160 C24,156 12,152 9,142 Z" ' + S + '/>' +
+    '<rect x="-31" y="160" width="62" height="5" rx="2" ' + S + '/>' +
+    '<rect x="-34" y="165" width="68" height="6" rx="2.5" ' + S + '/>' +
     '</g>';
   var html =
     '<svg width="200" height="286" viewBox="0 0 200 286" aria-hidden="true">' +
