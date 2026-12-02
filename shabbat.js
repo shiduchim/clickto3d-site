@@ -2,6 +2,7 @@
    - Shabbat: closed Friday 12:00 to Saturday 24:00.
    - Yom Tov: closed from 12:00 the day before until 24:00 at the end of it.
    - Whole day (00:00-24:00): Chol Hamoed, Purim, Tisha B'Av (days work brings no blessing).
+   Days melacha is allowed get a white page; Tisha B'Av shows a Western Wall photo.
    Loaded in <head> on every page so nothing flashes before it closes.
    Search-engine crawlers still see the normal page (so Google keeps the real content).
    Preview any time with ?shabbat=1 (Shabbat) or ?shabbat=rh / yk / sukkot / shemini / pesach / shavuot /
@@ -108,22 +109,10 @@
     '<rect x="-31" y="160" width="62" height="5" rx="2" ' + S + '/>' +
     '<rect x="-34" y="165" width="68" height="6" rx="2.5" ' + S + '/>' +
     '</g>';
-  // Small line drawing of the Beit HaMikdash (Tisha B'Av).
-  var crenel = '';
-  for (var cx2 = 22; cx2 < 198; cx2 += 12) crenel += '<rect x="' + cx2 + '" y="94" width="6" height="6"/>';
-  var spikes = '';
-  for (var sx = 74; sx <= 146; sx += 8) spikes += '<line x1="' + sx + '" y1="30" x2="' + sx + '" y2="23"/>';
-  var MIKDASH =
-    '<svg id="sb-mikdash" class="sb-art" width="220" height="150" viewBox="0 0 220 150" aria-hidden="true">' +
-    '<g fill="#FFFFFF" stroke="#5F6368" stroke-width="2" stroke-linejoin="round">' +
-    '<rect x="54" y="55" width="16" height="45"/><rect x="150" y="55" width="16" height="45"/>' +
-    '<rect x="70" y="30" width="80" height="70"/>' +
-    '<line x1="64" y1="30" x2="156" y2="30"/>' + spikes +
-    '<path d="M100,100 V68 A10,10 0 0 1 120,68 V100"/>' +
-    '<rect x="20" y="100" width="180" height="40"/>' + crenel +
-    '<path d="M96,140 V120 A14,14 0 0 1 124,120 V140"/>' +
-    '<line x1="8" y1="140" x2="212" y2="140"/>' +
-    '</g></svg>';
+  // Western Wall photo for Tisha B'Av (public domain, Wikimedia Commons:
+  // Jerusalem_Western_Wall_BW_3.JPG, cropped to the stones). Loaded only on that day.
+  var MIKDASH = '<img id="sb-mikdash" class="sb-art" alt="The Western Wall" width="400" height="148" ' +
+    'style="max-width:100%;height:auto;border-radius:4px">';
   var html =
     '<svg id="sb-candles" class="sb-art" width="200" height="286" viewBox="0 0 200 286" aria-hidden="true">' +
     '<defs><linearGradient id="sb-silver" x1="0" y1="0" x2="1" y2="0">' +
@@ -157,12 +146,17 @@
     var box = document.getElementById('shabbat');
     box.className = (light ? 'light' : 'candles') + (state === 'tishabav' ? ' mikdash' : '');
     h.className = state === 'purim' ? 'purim' : '';
+    if (state === 'tishabav') {
+      var img = document.getElementById('sb-mikdash');
+      if (img && !img.getAttribute('src')) img.setAttribute('src', '/images/western-wall.jpg');
+    }
     if (state === 'purim') {
       var cols = ['#E5484D', '#F5A524', '#2BA84A', '#3B82F6', '#8E4EC6', '#E5489C'];
       var txt = TEXT.purim[0], out = '';
       for (var i = 0, k = 0; i < txt.length; i++) {
         if (txt[i] === ' ') { out += ' '; continue; }
         var rot = (k % 2 ? 6 : -6), dy = (k % 2 ? 4 : -4);
+        if (txt[i] === 'י') dy = -10;   // the yud is small, so lift it to sit with the other letters
         out += '<span style="color:' + cols[k % cols.length] + ';transform:translateY(' + dy + 'px) rotate(' + rot + 'deg)">' + txt[i] + '</span>';
         k++;
       }
