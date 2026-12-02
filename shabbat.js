@@ -158,16 +158,14 @@
     if (fun) {
       var cols = ['#E5484D', '#F5A524', '#2BA84A', '#3B82F6', '#8E4EC6', '#E5489C'];
       var txt = TEXT[state][0], out = '';
-      // Gentle wobble: small tilt, small up/down; each word kept together.
+      // Gentle tilt, each word kept together.
       var words = txt.split(' '), k = 0;
       for (var w = 0; w < words.length; w++) {
         out += (w ? ' ' : '') + '<span style="white-space:nowrap">';
         for (var i = 0; i < words[w].length; i++) {
           var ch = words[w][i];
-          var rot = (k % 2 ? 4 : -4), dy = (k % 2 ? 2 : -2);
-          if (ch === 'י') dy = -8;        // small letter: lift it to the top line
-          if (ch === 'ן') dy = -2;        // long tail: keep it from dropping further
-          out += '<span style="color:' + cols[k % cols.length] + ';transform:translateY(' + dy + 'px) rotate(' + rot + 'deg)">' + ch + '</span>';
+          var rot = (k % 2 ? 4 : -4);   // tilt only: every letter stays on the same line
+          out += '<span style="color:' + cols[k % cols.length] + ';transform:rotate(' + rot + 'deg)">' + ch + '</span>';
           k++;
         }
         out += '</span>';
