@@ -2,17 +2,17 @@
    and from 12:00 the day before each Yom Tov until 24:00 at the end of it.
    Loaded in <head> on every page so nothing flashes before it closes.
    Search-engine crawlers still see the normal page (so Google keeps the real content).
-   Preview any time with ?shabbat=1 (Shabbat), ?shabbat=yomtov, ?shabbat=rh or ?shabbat=yk */
+   Preview any time with ?shabbat=1 (Shabbat) or ?shabbat=rh / yk / sukkot / shemini / pesach / shavuot */
 (function () {
   var ua = navigator.userAgent || '';
   if (/bot|crawler|spider|slurp|lighthouse|facebookexternalhit/i.test(ua)) return;
-  var m = /[?&]shabbat=(1|yomtov|rh|yk)\b/.exec(location.search);
+  var m = /[?&]shabbat=(1|rh|yk|sukkot|shemini|pesach|shavuot)\b/.exec(location.search);
   var force = m ? (m[1] === '1' ? 'shabbat' : m[1]) : '';
 
   // Yom Tov days in Israel (Hebrew calendar): Rosh Hashana (2 days), Yom Kippur,
   // Sukkot, Shemini Atzeret, Pesach first and seventh day, Shavuot.
-  var YOM_TOV = { '1 Tishri': 'rh', '2 Tishri': 'rh', '10 Tishri': 'yk', '15 Tishri': 'yomtov',
-                  '22 Tishri': 'yomtov', '15 Nisan': 'yomtov', '21 Nisan': 'yomtov', '6 Sivan': 'yomtov' };
+  var YOM_TOV = { '1 Tishri': 'rh', '2 Tishri': 'rh', '10 Tishri': 'yk', '15 Tishri': 'sukkot',
+                  '22 Tishri': 'shemini', '15 Nisan': 'pesach', '21 Nisan': 'pesach', '6 Sivan': 'shavuot' };
 
   function israelParts(date, opts, locale) {
     opts.timeZone = 'Asia/Jerusalem';
@@ -26,7 +26,7 @@
     return YOM_TOV[h.day + ' ' + h.month] || '';
   }
 
-  // Returns 'rh', 'yk', 'yomtov', 'shabbat' or '' (open).
+  // Returns a key of TEXT ('shabbat', 'rh', 'yk', 'sukkot', ...) or '' (open).
   // Closed from 12:00 the day before until 24:00 at the end of the day, Israel time.
   function closedFor() {
     if (force) return force;
@@ -95,9 +95,12 @@
     '<div><h1 lang="he" dir="rtl" id="shabbat-h"></h1><p id="shabbat-p"></p></div>';
   var TEXT = {
     shabbat: ['שבת שלום', 'The site is closed for Shabbat.'],
-    yomtov: ['חג שמח', 'The site is closed for Yom Tov.'],
-    rh: ['שנה טובה', 'The site is closed for Rosh Hashana.'],
-    yk: ['גמר חתימה טובה', 'The site is closed for Yom Kippur.']
+    rh: ['שנה טובה', 'Shana Tova. The site is closed for Rosh Hashana.'],
+    yk: ['גמר חתימה טובה', 'The site is closed for Yom Kippur.'],
+    sukkot: ['חג שמח', 'Good Yom Tov. The site is closed for Sukkot.'],
+    shemini: ['חג שמח', 'Good Yom Tov. The site is closed for Shemini Atzeret.'],
+    pesach: ['חג שמח', 'Good Yom Tov. The site is closed for Pesach.'],
+    shavuot: ['חג שמח', 'Good Yom Tov. The site is closed for Shavuot.']
   };
 
   var state = '';
