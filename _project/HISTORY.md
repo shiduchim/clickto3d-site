@@ -146,3 +146,9 @@ Refinements to C, in order:
   Google Sign-In token check, only the owner can read/write). Handoff lives in the claude.ai "ClickTo3D" Project.
 - **Outreach campaign** to Israeli and worldwide Revit firms — contact lists and handoffs in the same Project
   (kept out of this public repo on purpose).
+
+## Shabbat mode (Dec 2, 2026)
+- Owner asked for the site to close for Shabbat, Friday noon to Saturday midnight. Chose **Israel time** (same hours for every visitor) over visitor-local time.
+- Rounds: light+dark → **always dark** → white candles → Hebrew heading "שבת שלום" → ornate silver candlesticks → redrawn after the owner's photo of plain classic silver candlesticks ("don't overdo it"): tulip cup with flat rim, collar, tapered column, domed stepped foot, no engraving.
+- Crawlers (Googlebot etc.) are skipped so search results never show the closed screen.
+- Also discussed Dec 2: visitor analytics (dropped for now); country blocking still planned via Cloudflare (owner may do it later; Jetserver/Google alternatives compared).

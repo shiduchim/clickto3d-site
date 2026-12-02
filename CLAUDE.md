@@ -22,6 +22,7 @@ Owner: Eliyahu (BIM designer, builds Revit tools). Support email: clickto3d@gmai
 - `images/clicktosection-2d-to-section.jpg` — ClickToSection plan→section graphic, cropped from `clicktosection-og.jpg` the same way.
 - `clicktosection/privacy-policy/index.html`, `clickprint/privacy-policy/index.html` — other add-ins' policies (same shell; URLs in their Autodesk listings).
 - `favicon.svg`, `sitemap.xml`, `robots.txt`, `CNAME`.
+- `shabbat.js` — Shabbat mode on every page (script tag in each `<head>`): closed Friday 12:00 → Saturday 24:00 Israel time; always-dark screen with two classic silver candlesticks (white candles, modeled on the owner's photo, kept plain), "שבת שלום" + "The site is closed for Shabbat." Crawlers see the normal page. Preview with `?shabbat=1`. Any new page must include `<script src="/shabbat.js"></script>`.
 - `_config.yml` — Jekyll `exclude: [CLAUDE.md]` so this file is not published (clickto3d.com/CLAUDE.html = 404). Never add `.nojekyll` (it would publish `_project/`).
 - ClickToSection Autodesk listing: https://marketplace.autodesk.com/apps/6b952ef1-09b6-43fa-8c2a-86a231e1e734?priceId=ba0c6133-6d43-480c-9b76-529bf7c9b9df
 - ClickTo3D Autodesk listing: https://marketplace.autodesk.com/apps/c0fd3725-27a5-4e44-8148-366f50634eae?priceId=07099ece-b33a-4eb6-adb0-7833f87040a1

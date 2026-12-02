@@ -29,6 +29,7 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | Test rows in sign-up sheet | ✅ Deleted Nov 30 |
 | Sign-up hardening (Nov 30) | ✅ Backend stores values as plain text (no formula injection), Source fixed to `clickto3d.com`; redeployed as new version, same URL, tested |
 | Small phones (Nov 30) | ✅ ClickToSection heading 40px under 380px wide (no sideways scroll at 320px) |
+| Shabbat mode (Dec 2) | ✅ Every page closes Friday 12:00 → Saturday 24:00 **Israel time** (`shabbat.js`). Dark screen, two classic silver candlesticks with white candles, "שבת שלום", "The site is closed for Shabbat." Search-engine crawlers still see the normal page. Preview any time: add `?shabbat=1` to a URL. |
 
 `clicktosection/` holds the ClickToSection privacy policy and favicon; `images/clicktosection-og.jpg` is its original
 graphic (with title) and `images/clicktosection-2d-to-section.jpg` the cropped version used on the home page.
@@ -87,6 +88,7 @@ If GitHub's DNS check is stuck: Settings → Pages → Remove domain → re-add 
 | `images/clicktosection-2d-to-section.jpg` | ClickToSection graphic, 1400×580, ~74 KB, cropped from `clicktosection-og.jpg` the same way (lazy-loaded). |
 | `clicktosection/privacy-policy/index.html` | ClickToSection privacy policy (URL used in its Autodesk listing — never move it). |
 | `favicon.svg` | Logo (light colors). |
+| `shabbat.js` | Shabbat mode, loaded in `<head>` of every page. Closed Fri 12:00 → Sat 24:00 Asia/Jerusalem; skips crawlers; `?shabbat=1` previews. Always dark. |
 | `sitemap.xml`, `robots.txt` | For search engines. Update `lastmod` in sitemap when pages change. |
 | `CNAME` | `clickto3d.com` — don't delete or the custom domain breaks. |
 | `CLAUDE.md` | Rules for Claude. Kept off the site by `_config.yml` (`exclude: [CLAUDE.md]`). |
