@@ -74,9 +74,10 @@
     '#shabbat .sb-art{display:none}' +
     '#shabbat.candles #sb-candles,#shabbat.mikdash #sb-mikdash{display:block}' +
     // Purim: colourful letters
-    '#shabbat-h.purim span{display:inline-block}' +
+    '#shabbat-h.purim span span{display:inline-block}' +
     '#shabbat-h.purim{font-size:52px;font-weight:700}' +
-    '@media (max-width:480px){#shabbat-h.purim{font-size:38px!important}}';
+    '@media (max-width:480px){#shabbat-h.purim{font-size:38px!important}}' +
+    '@media (max-width:360px){#shabbat-h.purim{font-size:31px!important}}';
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -157,12 +158,19 @@
     if (fun) {
       var cols = ['#E5484D', '#F5A524', '#2BA84A', '#3B82F6', '#8E4EC6', '#E5489C'];
       var txt = TEXT[state][0], out = '';
-      for (var i = 0, k = 0; i < txt.length; i++) {
-        if (txt[i] === ' ') { out += ' '; continue; }
-        var rot = (k % 2 ? 6 : -6), dy = (k % 2 ? 4 : -4);
-        if (txt[i] === 'י') dy = -10;   // the yud is small, so lift it to sit with the other letters
-        out += '<span style="color:' + cols[k % cols.length] + ';transform:translateY(' + dy + 'px) rotate(' + rot + 'deg)">' + txt[i] + '</span>';
-        k++;
+      // Gentle wobble: small tilt, small up/down; each word kept together.
+      var words = txt.split(' '), k = 0;
+      for (var w = 0; w < words.length; w++) {
+        out += (w ? ' ' : '') + '<span style="white-space:nowrap">';
+        for (var i = 0; i < words[w].length; i++) {
+          var ch = words[w][i];
+          var rot = (k % 2 ? 4 : -4), dy = (k % 2 ? 2 : -2);
+          if (ch === 'י') dy = -8;        // small letter: lift it to the top line
+          if (ch === 'ן') dy = -2;        // long tail: keep it from dropping further
+          out += '<span style="color:' + cols[k % cols.length] + ';transform:translateY(' + dy + 'px) rotate(' + rot + 'deg)">' + ch + '</span>';
+          k++;
+        }
+        out += '</span>';
       }
       h.innerHTML = out;
     } else {
