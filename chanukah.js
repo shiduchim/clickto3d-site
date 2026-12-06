@@ -65,16 +65,30 @@
     return s + '</svg>';
   }
 
+  // 3D dreidel (Israel letters נ ג ה פ). Spins when the page opens and on every tap.
   var DREIDEL =
-    '<svg class="ch-dreidel" viewBox="0 0 60 80" aria-hidden="true">' +
-    '<rect x="25" y="2" width="6" height="13" rx="2" fill="#2A5FC0"/>' +
-    '<polygon points="10,18 22,13 48,13 36,18" fill="#6FA0F0"/>' +
-    '<rect x="10" y="18" width="26" height="30" fill="#3B82F6"/>' +
-    '<polygon points="36,18 48,13 48,43 36,48" fill="#2A5FC0"/>' +
-    '<polygon points="10,48 36,48 48,43 26,72" fill="#2A5FC0"/>' +
-    '<text x="23" y="40" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" font-family="Segoe UI,system-ui,sans-serif">נ</text>' +
-    '<text x="42.5" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#DCE6FF" font-family="Segoe UI,system-ui,sans-serif">פ</text>' +
-    '</svg>';
+    '<div class="ch-dr" role="button" tabindex="0" aria-label="Spin the dreidel" title="Spin the dreidel">' +
+    '<div class="ch-handle"></div>' +
+    '<div class="ch-cube"><div class="ch-f">נ</div><div class="ch-f">ג</div><div class="ch-f">ה</div><div class="ch-f">פ</div>' +
+    '<div class="ch-top"></div></div><div class="ch-tip"></div></div>';
+  var angle = 0;
+  function spin(cube) {
+    var face = Math.floor(Math.random() * 4);
+    var target = Math.ceil(angle / 360) * 360 + 360 * 5 + face * 90;   // 5+ full turns, land on a face
+    angle = target;
+    cube.style.transform = 'rotateX(-14deg) rotateY(' + (-target) + 'deg)';
+  }
+  function wireDreidel(root) {
+    var dr = root.querySelector('.ch-dr'), cube = root.querySelector('.ch-cube');
+    if (!dr || dr.wired) return;
+    dr.wired = true;
+    dr.addEventListener('click', function () { spin(cube); });
+    dr.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(cube); }
+    });
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!still) setTimeout(function () { spin(cube); }, 400);
+  }
 
   function line(st) {
     if (st.tonight === 0) return 'Happy Chanukah! Today is the last day of Chanukah.';
@@ -88,11 +102,21 @@
     "#chanukah .ch-tx{flex:1 1 auto;min-width:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}" +
     '#chanukah .ch-h{margin:0;font-size:24px;font-weight:700;line-height:1.2}' +
     '#chanukah .ch-p{margin:4px 0 0;font-size:14px;color:#DCE6FF}' +
-    '#chanukah .ch-dreidel{width:42px;height:56px;flex:none}' +
+    '#chanukah .ch-dr{flex:none;width:44px;height:74px;position:relative;perspective:220px;cursor:pointer;outline-offset:4px}' +
+    '#chanukah .ch-handle{position:absolute;left:19px;top:0;width:6px;height:14px;border-radius:2px;background:#2A5FC0}' +
+    '#chanukah .ch-cube{position:absolute;left:7px;top:14px;width:30px;height:30px;transform-style:preserve-3d;' +
+    'transform:rotateX(-14deg) rotateY(0deg);transition:transform 3.2s cubic-bezier(.15,.75,.25,1)}' +
+    "#chanukah .ch-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 18px 'Segoe UI',system-ui,sans-serif;color:#FFFFFF;backface-visibility:hidden}" +
+    '#chanukah .ch-f:nth-child(1){background:#3B82F6;transform:translateZ(15px)}' +
+    '#chanukah .ch-f:nth-child(2){background:#2F6FDB;transform:rotateY(90deg) translateZ(15px)}' +
+    '#chanukah .ch-f:nth-child(3){background:#3B82F6;transform:rotateY(180deg) translateZ(15px)}' +
+    '#chanukah .ch-f:nth-child(4){background:#2F6FDB;transform:rotateY(270deg) translateZ(15px)}' +
+    '#chanukah .ch-top{position:absolute;inset:0;background:#6FA0F0;transform:rotateX(90deg) translateZ(15px)}' +
+    '#chanukah .ch-tip{position:absolute;left:7px;top:44px;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:22px solid #2A5FC0}' +
     '#chanukah .ch-menorah{width:190px;height:105px;flex:none}' +
     '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:20px}' +
-    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dreidel{width:30px;height:40px}}' +
-    '@media (max-width:380px){#chanukah .ch-dreidel{display:none}}';
+    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{transform:scale(.8)}}' +
+    '@media (max-width:340px){#chanukah .ch-dr{display:none}}';
 
   function show() {
     var st = chanukahState();
@@ -106,15 +130,18 @@
     }
     var html = '<div class="ch-in"><div class="ch-tx"><p class="ch-h" lang="he" dir="rtl" style="text-align:left">חנוכה שמח</p>' +
       '<p class="ch-p">' + line(st) + '</p></div>' + DREIDEL + menorah(st.lit) + '</div>';
-    if (old) { old.innerHTML = html; return; }
+    var key = st.lit + '|' + st.tonight;
+    if (old) { if (old.getAttribute('data-k') !== key) { old.setAttribute('data-k', key); old.innerHTML = html; wireDreidel(old); } return; }
     var b = document.createElement('div');
     b.id = 'chanukah';
     b.setAttribute('role', 'region');
     b.setAttribute('aria-label', 'Chanukah');
     b.innerHTML = html;
+    b.setAttribute('data-k', key);
     var header = document.querySelector('header');
     if (header) header.parentNode.insertBefore(b, header);   // inside the page frame, above the header
     else document.body.insertBefore(b, document.body.firstChild);
+    wireDreidel(b);
   }
 
   if (document.body) show();
