@@ -30,6 +30,7 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | Sign-up hardening (Nov 30) | ✅ Backend stores values as plain text (no formula injection), Source fixed to `clickto3d.com`; redeployed as new version, same URL, tested |
 | Small phones (Nov 30) | ✅ ClickToSection heading 40px under 380px wide (no sideways scroll at 320px) |
 | Shabbat & holiday mode (Dec 2) | ✅ `shabbat.js` closes every page, Israel time/dates: Shabbat Fri 12:00 → Sat 24:00; each Yom Tov from 12:00 the day before → 24:00; all day on Chol Hamoed, Purim, Shushan Purim, Tisha B'Av. Shabbat/Yom Tov: dark screen + silver candlesticks; other days: white page, no candles; Purim colourful; Tisha B'Av Western Wall photo. Crawlers see the normal page. Preview with `?shabbat=1` (or `rh`, `yk`, `sukkot`, `shemini`, `pesach`, `shavuot`, `cmsukkot`, `cmpesach`, `purim`, `shushan`, `tishabav`). |
+| Chanukah banner (Dec 6) | ✅ `chanukah.js`: navy bar on every page with menorah (lights counted by Israel date, new light at 17:00) and a small spinning dreidel (נ ג ה ש). Shows 24 Kislev → end of the 8th day. Preview `?chanukah=0..8`. |
 
 `clicktosection/` holds the ClickToSection privacy policy and favicon; `images/clicktosection-og.jpg` is its original
 graphic (with title) and `images/clicktosection-2d-to-section.jpg` the cropped version used on the home page.
@@ -89,6 +90,7 @@ If GitHub's DNS check is stuck: Settings → Pages → Remove domain → re-add 
 | `clicktosection/privacy-policy/index.html` | ClickToSection privacy policy (URL used in its Autodesk listing — never move it). |
 | `favicon.svg` | Logo (light colors). |
 | `shabbat.js` | Closed-days screen, loaded in `<head>` of every page (new pages must add it). Hebrew dates from the browser's built-in calendar (Asia/Jerusalem). Details in CLAUDE.md. |
+| `chanukah.js` | Chanukah banner, loaded in `<head>` of every page (deferred). Hebrew dates via the browser calendar (Asia/Jerusalem). Details in CLAUDE.md. |
 | `images/western-wall.jpg` | Tisha B'Av photo, 800×296, public domain (Wikimedia Commons `Jerusalem_Western_Wall_BW_3.JPG`, Berthold Werner), cropped to stones only. |
 | `sitemap.xml`, `robots.txt` | For search engines. Update `lastmod` in sitemap when pages change. |
 | `CNAME` | `clickto3d.com` — don't delete or the custom domain breaks. |

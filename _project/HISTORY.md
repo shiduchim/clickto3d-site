@@ -155,3 +155,9 @@ Refinements to C, in order:
 - Same day, extended to holidays (owner's rules): Yom Tov closed from noon the day before until midnight (Israel dates, one-day Yom Tov; Rosh Hashana 2 days); Chol Hamoed closed; Purim and Tisha B'Av closed (Shulchan Aruch OC 696:1 and 554:24: work on them brings no blessing); Shushan Purim closed too. Holiday named in the greeting (owner's idea). Rosh Hashana "שנה טובה", Yom Kippur "גמר חתימה טובה", others "חג שמח" / "מועדים לשמחה".
 - Days melacha is allowed (Chol Hamoed, Purim, Tisha B'Av): white page, black text, no candles. Purim: colourful letters — first had up/down bounce, owner said yud/vav/nun sat wrong → tilt only, all letters on one line. Tisha B'Av: first a line drawing of the Mikdash, owner asked for a Western Wall photo → public-domain Commons photo, cropped so only stones show (original had people).
 
+
+## Chanukah banner (Dec 6, 2026)
+- Owner asked for a yearly Chanukah header like chabad.org: menorah + dreidel, correct number of lights each night by Israel time.
+- Text cut to just "חנוכה שמח" / "Happy Chanukah!" (no "tonight we light N candles"). Lights change at 17:00 Israel time; shamash always lit.
+- Dreidel rounds: spinning → smaller, on the menorah's ground line, not attention-grabbing → shin not pe → real-looking rounded bottom and stem (ivory stick; disc cap rejected) → letters were blurry with CSS 3D → redrawn as JS-projected SVG (crisp) → owner's reference photo of a classic dreidel → solid body whose four sides curve to one point (separate shield faces looked open at the bottom and had a corner lip).
+- Spin: fast start, long slow finish so the letters can be read, stops facing front on a random letter (owner: random, may repeat). Click/tap spins again.
