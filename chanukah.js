@@ -182,7 +182,7 @@
     '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:32px}' +
     '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{width:22px;height:29.3px;margin-bottom:1.1px}}' +
     '@media (max-width:380px){#chanukah .ch-h{font-size:26px}#chanukah .ch-p{font-size:11px;letter-spacing:1.5px;white-space:nowrap}}' +
-    '@media (max-width:330px){#chanukah .ch-dr{display:none}}';
+    '@media (max-width:340px){#chanukah .ch-h{font-size:22px}#chanukah .ch-p{font-size:10px;letter-spacing:1px}#chanukah .ch-menorah{width:118px;height:65px}}';
 
   function show() {
     var st = chanukahState();
