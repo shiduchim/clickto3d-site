@@ -65,16 +65,16 @@
     return s + '</svg>';
   }
 
-  // 3D dreidel (Israel letters נ ג ה פ). Spins when the page opens and on every tap.
+  // 3D dreidel (letters נ ג ה ש). Spins when the page opens and on every tap.
   var DREIDEL =
     '<div class="ch-dr" role="button" tabindex="0" aria-label="Spin the dreidel" title="Spin the dreidel">' +
     '<div class="ch-handle"></div>' +
-    '<div class="ch-cube"><div class="ch-f">נ</div><div class="ch-f">ג</div><div class="ch-f">ה</div><div class="ch-f">פ</div>' +
+    '<div class="ch-cube"><div class="ch-f">נ</div><div class="ch-f">ג</div><div class="ch-f">ה</div><div class="ch-f">ש</div>' +
     '<div class="ch-top"></div></div><div class="ch-tip"></div></div>';
   var angle = 0;
-  function spin(cube) {
+  function spin(cube, turns) {
     var face = Math.floor(Math.random() * 4);
-    var target = Math.ceil(angle / 360) * 360 + 360 * 5 + face * 90;   // 5+ full turns, land on a face
+    var target = Math.ceil(angle / 360) * 360 + 360 * turns + face * 90;   // full turns, then land on a face
     angle = target;
     cube.style.transform = 'rotateX(-14deg) rotateY(' + (-target) + 'deg)';
   }
@@ -82,19 +82,16 @@
     var dr = root.querySelector('.ch-dr'), cube = root.querySelector('.ch-cube');
     if (!dr || dr.wired) return;
     dr.wired = true;
-    dr.addEventListener('click', function () { spin(cube); });
+    dr.addEventListener('click', function () { spin(cube, 4); });
     dr.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(cube); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(cube, 4); }
     });
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) setTimeout(function () { spin(cube); }, 400);
+    if (!still) setTimeout(function () { spin(cube, 3); }, 400);
   }
 
-  function line(st) {
-    if (st.tonight === 0) return 'Happy Chanukah! Today is the last day of Chanukah.';
-    if (st.lit === 0) return 'Happy Chanukah! Chanukah starts tonight: we light 1 candle.';
-    return 'Happy Chanukah! Tonight we light ' + st.tonight + (st.tonight === 1 ? ' candle.' : ' candles.');
-  }
+  function line() { return 'Happy Chanukah!'; }
+
 
   var CSS =
     '#chanukah{background:#1F3A68;color:#FFFFFF;border-bottom:1px solid #16294A}' +
@@ -102,21 +99,22 @@
     "#chanukah .ch-tx{flex:1 1 auto;min-width:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}" +
     '#chanukah .ch-h{margin:0;font-size:24px;font-weight:700;line-height:1.2}' +
     '#chanukah .ch-p{margin:4px 0 0;font-size:14px;color:#DCE6FF}' +
-    '#chanukah .ch-dr{flex:none;width:44px;height:74px;position:relative;perspective:220px;cursor:pointer;outline-offset:4px}' +
-    '#chanukah .ch-handle{position:absolute;left:19px;top:0;width:6px;height:14px;border-radius:2px;background:#2A5FC0}' +
-    '#chanukah .ch-cube{position:absolute;left:7px;top:14px;width:30px;height:30px;transform-style:preserve-3d;' +
-    'transform:rotateX(-14deg) rotateY(0deg);transition:transform 3.2s cubic-bezier(.15,.75,.25,1)}' +
-    "#chanukah .ch-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 18px 'Segoe UI',system-ui,sans-serif;color:#FFFFFF;backface-visibility:hidden}" +
-    '#chanukah .ch-f:nth-child(1){background:#3B82F6;transform:translateZ(15px)}' +
-    '#chanukah .ch-f:nth-child(2){background:#2F6FDB;transform:rotateY(90deg) translateZ(15px)}' +
-    '#chanukah .ch-f:nth-child(3){background:#3B82F6;transform:rotateY(180deg) translateZ(15px)}' +
-    '#chanukah .ch-f:nth-child(4){background:#2F6FDB;transform:rotateY(270deg) translateZ(15px)}' +
-    '#chanukah .ch-top{position:absolute;inset:0;background:#6FA0F0;transform:rotateX(90deg) translateZ(15px)}' +
-    '#chanukah .ch-tip{position:absolute;left:7px;top:44px;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:22px solid #2A5FC0}' +
+    // Small dreidel standing on the same floor line as the menorah base, muted blue
+    '#chanukah .ch-dr{flex:none;align-self:flex-end;margin:0 -6px 5px 0;width:30px;height:44px;position:relative;perspective:160px;cursor:pointer;outline-offset:4px}' +
+    '#chanukah .ch-handle{position:absolute;left:13px;top:0;width:4px;height:9px;border-radius:2px;background:#3F5C98}' +
+    '#chanukah .ch-cube{position:absolute;left:5px;top:9px;width:20px;height:20px;transform-style:preserve-3d;' +
+    'transform:rotateX(-14deg) rotateY(0deg);transition:transform 2.6s cubic-bezier(.15,.75,.25,1)}' +
+    "#chanukah .ch-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12px 'Segoe UI',system-ui,sans-serif;color:#FFFFFF;backface-visibility:hidden}" +
+    '#chanukah .ch-f:nth-child(1){background:#5D7DC0;transform:translateZ(10px)}' +
+    '#chanukah .ch-f:nth-child(2){background:#4A68A8;transform:rotateY(90deg) translateZ(10px)}' +
+    '#chanukah .ch-f:nth-child(3){background:#5D7DC0;transform:rotateY(180deg) translateZ(10px)}' +
+    '#chanukah .ch-f:nth-child(4){background:#4A68A8;transform:rotateY(270deg) translateZ(10px)}' +
+    '#chanukah .ch-top{position:absolute;inset:0;background:#7F9BD6;transform:rotateX(90deg) translateZ(10px)}' +
+    '#chanukah .ch-tip{position:absolute;left:5px;top:29px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:15px solid #3F5C98}' +
     '#chanukah .ch-menorah{width:190px;height:105px;flex:none}' +
     '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:20px}' +
-    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{transform:scale(.8)}}' +
-    '@media (max-width:340px){#chanukah .ch-dr{display:none}}';
+    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{margin-bottom:3px;transform:scale(.85);transform-origin:bottom center}}' +
+    '@media (max-width:330px){#chanukah .ch-dr{display:none}}';
 
   function show() {
     var st = chanukahState();
