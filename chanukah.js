@@ -65,29 +65,101 @@
     return s + '</svg>';
   }
 
-  // 3D dreidel (letters נ ג ה ש). Spins when the page opens and on every tap.
+  // Dreidel drawn as crisp vector graphics (SVG). The 3D turn is calculated here, frame by frame,
+  // so the letters stay sharp at any size and while it spins. Letters נ ג ה ש.
+  var LETTERS = ['נ', 'ג', 'ה', 'ש'];
+  var BASE = [84, 112, 176];                                // body colour #5470B0
+  var W = 7, TOP = 11, CX = 12, TILT = 0.26, R = W * Math.SQRT2;
+  function shade(k) {                                       // k<1 darker, k>1 lighter
+    var c = BASE.map(function (v) {
+      return Math.round(k <= 1 ? v * k : v + (255 - v) * (k - 1));
+    });
+    return 'rgb(' + c.join(',') + ')';
+  }
+  function corner(deg) {                                    // a corner of the square body
+    var a = deg * Math.PI / 180;
+    return { x: CX + R * Math.sin(a), z: R * Math.cos(a) };
+  }
+  function f1(n) { return Math.round(n * 100) / 100; }
+  // Body: a square block whose four sides curve in together to one point at the bottom.
+  var Y0 = 9.5, H = 19;                                     // straight part, total height
+  var PROFILE = (function () {                              // [height, width scale] down the side
+    var p = [[0, 1], [Y0, 1]], k;
+    for (k = 1; k <= 14; k++) {
+      var t = k / 14;
+      p.push([Y0 + (H - Y0) * t, Math.pow(1 - t * t, 0.62)]);
+    }
+    return p;
+  })();
+  function pt(c, q) { return [CX + q[1] * (c.x - CX), TOP + q[0] + q[1] * c.z * TILT]; }
+  function drawDreidel(theta) {
+    var parts = [], faces = [];
+    for (var i = 0; i < 4; i++) {
+      var phi = theta + i * 90;                             // direction this side points
+      var cos = Math.cos(phi * Math.PI / 180);
+      if (cos <= 0.001) continue;                           // facing away
+      faces.push({ i: i, phi: phi, cos: cos, a: corner(phi - 45), b: corner(phi + 45) });
+    }
+    faces.sort(function (p, q) { return p.cos - q.cos; });  // far side first
+    var top = [0, 90, 180, 270].map(function (d) { var c = corner(theta + 45 + d); return f1(c.x) + ',' + f1(TOP + c.z * TILT); });
+    parts.push('<polygon points="' + top.join(' ') + '" fill="' + shade(1.25) + '" stroke="' + shade(1.25) + '" stroke-width=".3" stroke-linejoin="round"/>');
+    faces.forEach(function (f) {
+      var light = 0.7 + 0.42 * Math.max(0, Math.cos((f.phi + 35) * Math.PI / 180));
+      var col = shade(light);
+      var down = PROFILE.map(function (q) { return pt(f.a, q); });
+      var up = PROFILE.slice(0, -1).reverse().map(function (q) { return pt(f.b, q); });
+      var poly = down.concat(up).map(function (q) { return f1(q[0]) + ',' + f1(q[1]); }).join(' ');
+      var ay = f.a.z * TILT, by = f.b.z * TILT;
+      var ux = (f.b.x - f.a.x) / (2 * W), uy = (by - ay) / (2 * W);
+      var m = 'matrix(' + [ux, uy, 0, 1, (f.a.x + f.b.x) / 2, TOP + (ay + by) / 2].map(f1).join(' ') + ')';
+      var t = '<text x="0" text-anchor="middle" dominant-baseline="central" font-size="10.5" font-weight="700" ' +
+        "font-family=\"'Segoe UI',system-ui,sans-serif\"";
+      parts.push('<polygon points="' + poly + '" fill="' + col + '" stroke="' + col + '" stroke-width=".3" stroke-linejoin="round"/>' +
+        '<polygon points="' + poly + '" fill="url(#ch-fshade)" stroke="url(#ch-fshade)" stroke-width=".3" stroke-linejoin="round"/>' +
+        '<g transform="' + m + '">' +
+        t + ' y="7.3" fill="rgba(0,0,0,.3)">' + LETTERS[f.i] + '</text>' +
+        t + ' y="6.9" fill="#F5F7FC">' + LETTERS[f.i] + '</text></g>');
+    });
+    // stem: an ivory round stick with a rounded tip, rising from the middle of the top
+    parts.push('<rect x="10.7" y="1.5" width="2.6" height="' + (TOP - 1) + '" rx="1.3" fill="url(#ch-stem)"/>');
+    return parts.join('');
+  }
   var DREIDEL =
-    '<div class="ch-dr" role="button" tabindex="0" aria-label="Spin the dreidel" title="Spin the dreidel">' +
-    '<div class="ch-handle"></div>' +
-    '<div class="ch-cube"><div class="ch-f">נ</div><div class="ch-f">ג</div><div class="ch-f">ה</div><div class="ch-f">ש</div>' +
-    '<div class="ch-top"></div></div><div class="ch-tip"></div></div>';
-  var angle = 0;
-  function spin(cube, turns) {
-    var face = Math.floor(Math.random() * 4);
-    var target = Math.ceil(angle / 360) * 360 + 360 * turns + face * 90;   // full turns, then land on a face
-    angle = target;
-    cube.style.transform = 'rotateX(-14deg) rotateY(' + (-target) + 'deg)';
+    '<svg class="ch-dr" viewBox="0 0 24 32" role="button" tabindex="0" aria-label="Spin the dreidel">' +
+    '<title>Spin the dreidel</title>' +
+    '<defs><linearGradient id="ch-stem" x1="0" x2="1"><stop offset="0" stop-color="#C9C0A2"/>' +
+    '<stop offset=".45" stop-color="#FBF6E6"/><stop offset="1" stop-color="#D6CDAE"/></linearGradient>' +
+    '<linearGradient id="ch-fshade" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/>' +
+    '<stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>' +
+    '<g class="ch-dg">' + drawDreidel(-20) + '</g></svg>';
+
+  var theta = -20, anim = 0;
+  function spin(svg, turns) {
+    var g = svg.querySelector('.ch-dg');
+    var from = theta, face = Math.floor(Math.random() * 4);
+    var to = -(Math.ceil(-from / 360) * 360 + 360 * turns + face * 90) - 20;   // land showing one letter, turned a little
+    var t0 = 0, dur = 2600;
+    cancelAnimationFrame(anim);
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var t = Math.min(1, (ts - t0) / dur);
+      theta = from + (to - from) * ease(t);
+      g.innerHTML = drawDreidel(theta);
+      if (t < 1) anim = requestAnimationFrame(step);
+    }
+    anim = requestAnimationFrame(step);
   }
   function wireDreidel(root) {
-    var dr = root.querySelector('.ch-dr'), cube = root.querySelector('.ch-cube');
+    var dr = root.querySelector('.ch-dr');
     if (!dr || dr.wired) return;
     dr.wired = true;
-    dr.addEventListener('click', function () { spin(cube, 4); });
+    dr.addEventListener('click', function () { spin(dr, 4); });
     dr.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(cube, 4); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(dr, 4); }
     });
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) setTimeout(function () { spin(cube, 3); }, 400);
+    if (!still) setTimeout(function () { spin(dr, 3); }, 400);
   }
 
   function line() { return 'Happy Chanukah!'; }
@@ -99,21 +171,11 @@
     "#chanukah .ch-tx{flex:1 1 auto;min-width:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}" +
     '#chanukah .ch-h{margin:0;font-size:24px;font-weight:700;line-height:1.2}' +
     '#chanukah .ch-p{margin:4px 0 0;font-size:14px;color:#DCE6FF}' +
-    // Small dreidel standing on the same floor line as the menorah base, muted blue
-    '#chanukah .ch-dr{flex:none;align-self:flex-end;margin:0 -6px 5px 0;width:30px;height:44px;position:relative;perspective:160px;cursor:pointer;outline-offset:4px}' +
-    '#chanukah .ch-handle{position:absolute;left:13px;top:0;width:4px;height:9px;border-radius:2px;background:#3F5C98}' +
-    '#chanukah .ch-cube{position:absolute;left:5px;top:9px;width:20px;height:20px;transform-style:preserve-3d;' +
-    'transform:rotateX(-14deg) rotateY(0deg);transition:transform 2.6s cubic-bezier(.15,.75,.25,1)}' +
-    "#chanukah .ch-f{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12px 'Segoe UI',system-ui,sans-serif;color:#FFFFFF;backface-visibility:hidden}" +
-    '#chanukah .ch-f:nth-child(1){background:#5D7DC0;transform:translateZ(10px)}' +
-    '#chanukah .ch-f:nth-child(2){background:#4A68A8;transform:rotateY(90deg) translateZ(10px)}' +
-    '#chanukah .ch-f:nth-child(3){background:#5D7DC0;transform:rotateY(180deg) translateZ(10px)}' +
-    '#chanukah .ch-f:nth-child(4){background:#4A68A8;transform:rotateY(270deg) translateZ(10px)}' +
-    '#chanukah .ch-top{position:absolute;inset:0;background:#7F9BD6;transform:rotateX(90deg) translateZ(10px)}' +
-    '#chanukah .ch-tip{position:absolute;left:5px;top:29px;width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:15px solid #3F5C98}' +
+    // Small dreidel standing on the same floor line as the menorah base
     '#chanukah .ch-menorah{width:190px;height:105px;flex:none}' +
+    '#chanukah .ch-dr{flex:none;align-self:flex-end;width:24px;height:32px;margin:0 -14px 3px 0;cursor:pointer;overflow:visible;outline-offset:4px}' +
     '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:20px}' +
-    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{margin-bottom:3px;transform:scale(.85);transform-origin:bottom center}}' +
+    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{width:20px;height:26.7px;margin-bottom:1.3px}}' +
     '@media (max-width:330px){#chanukah .ch-dr{display:none}}';
 
   function show() {
