@@ -158,24 +158,35 @@
     dr.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(dr, 4); }
     });
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) setTimeout(function () { spin(dr, 3); }, 400);
+    setTimeout(function () { spin(dr, 3); }, 400);           // spins as soon as the page opens
   }
 
   function line() { return 'Happy Chanukah!'; }
+  // "חנוכה שמח" letter by letter in warm candle-light colours, each lit from the top
+  var HUES = [['#FFF6C8', '#FFC23D'], ['#FFE9A8', '#FF9A3C'], ['#FFFBE6', '#FFD86B'], ['#FFE0B0', '#FF7E4A'], ['#FFF3B8', '#FFB02E']];
+  var HEADING = (function () {
+    var w = 'חנוכה שמח', out = '', k = 0;
+    for (var i = 0; i < w.length; i++) {
+      if (w[i] === ' ') { out += ' '; continue; }
+      var h = HUES[k++ % HUES.length];
+      out += '<span style="--g:linear-gradient(180deg,' + h[0] + ',' + h[1] + ')">' + w[i] + '</span>';
+    }
+    return '<p class="ch-h" lang="he" dir="rtl">' + out + '</p>';
+  })();
 
 
   var CSS =
     '#chanukah{background:#1F3A68;color:#FFFFFF;border-bottom:1px solid #16294A}' +
     '#chanukah .ch-in{max-width:1280px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:20px}' +
     "#chanukah .ch-tx{flex:1 1 auto;min-width:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}" +
-    '#chanukah .ch-h{margin:0;font-size:24px;font-weight:700;line-height:1.2}' +
-    '#chanukah .ch-p{margin:4px 0 0;font-size:14px;color:#DCE6FF}' +
+    "#chanukah .ch-h{display:inline-block;margin:0;font-size:44px;font-weight:700;line-height:1.1;filter:drop-shadow(0 0 10px rgba(255,190,90,.35))}" +
+    '#chanukah .ch-h span{background-image:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '#chanukah .ch-p{margin:2px 0 0;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#BFD3F2}' +
     // Small dreidel standing on the same floor line as the menorah base
     '#chanukah .ch-menorah{width:190px;height:105px;flex:none}' +
-    '#chanukah .ch-dr{flex:none;align-self:flex-end;width:24px;height:32px;margin:0 -14px 3px 0;cursor:pointer;overflow:visible;outline-offset:4px}' +
-    '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:20px}' +
-    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{width:20px;height:26.7px;margin-bottom:1.3px}}' +
+    '#chanukah .ch-dr{flex:none;align-self:flex-end;width:26.4px;height:35.2px;margin:0 -14px 2.3px 0;cursor:pointer;overflow:visible;outline-offset:4px}' +
+    '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:32px}' +
+    '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{width:22px;height:29.3px;margin-bottom:1.1px}}' +
     '@media (max-width:330px){#chanukah .ch-dr{display:none}}';
 
   function show() {
@@ -188,7 +199,7 @@
       css.textContent = CSS;
       document.head.appendChild(css);
     }
-    var html = '<div class="ch-in"><div class="ch-tx"><p class="ch-h" lang="he" dir="rtl" style="text-align:left">חנוכה שמח</p>' +
+    var html = '<div class="ch-in"><div class="ch-tx">' + HEADING +
       '<p class="ch-p">' + line(st) + '</p></div>' + DREIDEL + menorah(st.lit) + '</div>';
     var key = st.lit + '|' + st.tonight;
     if (old) { if (old.getAttribute('data-k') !== key) { old.setAttribute('data-k', key); old.innerHTML = html; wireDreidel(old); } return; }
