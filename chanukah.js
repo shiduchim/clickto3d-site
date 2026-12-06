@@ -172,7 +172,7 @@
     "#chanukah .ch-tx{flex:1 1 auto;min-width:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}" +
     // Noto Sans Hebrew Black (Google, SIL Open Font License), cut down to the letters of "חנוכה שמח"
     "@font-face{font-family:'ChHe';font-weight:900;src:url(data:font/woff2;base64,d09GMgABAAAAAASgABAAAAAACGQAAARDAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgRYcOgZgP1NUQVRAAGgRCAqEMINOCxQAATYCJAMkBCAFhEwHIAwHG9oGyAQePtyyP8mEBwlQtVScFdeuGjV3OHNDTtzzP5eqmc8DOCYGLIq52/9+tl1+No05OqxYsOIC2vN5G5ICe6/y7EYbUBehnH9bEYATHhRWFdgQ7ICi+GM6kaSj5BeW1zFyrrdnOW5kTfGPITEaBLHAu3wxdo6zSKIQYIEGojVrzsbDJEaPASqyVFG1PrY+TrI6qFD81voW6QRsc+KLy9L63fpdtiaTjHb5pN51yxdizlnuXYA5u1ZzYffKxZjNJbkRpNKm7pzFiLJfaQLKvONFB7EiF31iK3Y1G1PJ3FFUVVXEo5jaV9Lz/7uPnPSISQDGTcw0XHmeTNTditrpgIMdzaTsmjlzV062sKZv5VxRRf2RTcqKSKJvn8qIOHXnKhHEwYRYzySpo/70L7rc1IJaWHtHe1/7UPtqRYdMLZB5xPoC/p7597S/p/w9+e8x3Q+40fmzKArLoh+NDicwsIn2msAHGJL3gUUU3i+CIqVTDpUDJ7vkcJeUzRtc63pcDqdL3faw7mx0HQiiuNVGZQGr6DmknzwrbfeKKCHqGl0YwjgQFttCut5oHAiyNaAbrQ1GvXHJEy88YxwIBmFrIFDyjbAQ225/WN9/5423jm4y1G3nr27+OcUpDLr3h0JCGGwNBg3jmXA46gwE6hoannqFrQ0YmiFnN8J2YiaiVR9Fq26P8Xzr4a4Nk/LMzEG+uE2bly3bnJL+iKOQg12gPJr/7y4pLJu67tH0SS9dqp9t9g3y5foZ4X8wMaYkpySmOvHBQb5rj5+98sTBsxeP48npqrMeHbPe9nuv59tppYuLM3e1uVry92+raGsf4suIS6nLds303Tp63CV3DG2IS+KWvcPf+nJU9CBfzSJvX/eFcv+Xfvz2JZfWNF697cdHvqub0lsyM15kl8yY0jPrh0d+2lZ/1cXqhXz0l2PzLzv7VaYVPpJRNHpFQfWG6SzufrRbf3yQ724/p8Se80MquYW2tnOd/dJ/s6vql3nZ976c3ued+/GONVX/Pfr/uxLpAbSdJNdBuM+t/f579L+3JTCr1zvEr8Qq1wjmRxmhjNC8/ai4iolqMknCDWI+E0dudrCV/hR+POZo/h7HnJwOFHnbEufFaMUu8PCjXcHNx3aVTK7cLavtGiPZb7cxjR7VTSJyoIhxAmZkF+gM1cYZnZBE/QxUsoTlLKKbheSykG56WUAj8+hjJXNpxAswh2OV+1aykqWsIJUooljC5b0sZjY3vJiVLGQevZniCrxEEsU5xPMrWcIsZAuhGKEHjnpZQ8R4ww14Wc4K5hH6q0kckUQTTUzgmUYRVVRRtBGS2lqaw6pkaHmHkIl7TfQ2MW91sI4WV+8D91iiiSVerWMu7jaJ1VeznCXMp7G3GeWwasfYPWDH2H/a7tEc5lU+t4oeIullCYuIYjExcU9pBVHjiPMLTP8RnAnrIrHojfcKa9et8hAAAAA=) format('woff2')}" +
-    "#chanukah .ch-h{display:inline-block;margin:0;font-family:'ChHe','Segoe UI',sans-serif;font-size:44px;font-weight:900;line-height:1.1;color:#FFD54A;text-shadow:0 0 12px rgba(255,200,70,.4)}" +
+    "#chanukah .ch-h{display:inline-block;margin:0;font-family:'ChHe','Segoe UI',sans-serif;font-size:44px;font-weight:900;line-height:1.1;text-align:left;white-space:nowrap;color:#FFD54A;text-shadow:0 0 12px rgba(255,200,70,.4)}" +
     '#chanukah .ch-p{margin:2px 0 0;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#BFD3F2}' +
     // Small dreidel standing on the same floor line as the menorah base
     '#chanukah .ch-menorah{width:190px;height:105px;flex:none}' +
@@ -181,6 +181,7 @@
     '#chanukah .ch-dg{pointer-events:none}' +   // the drawing changes every frame; the frame around it takes the clicks
     '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:32px}' +
     '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{width:22px;height:29.3px;margin-bottom:1.1px}}' +
+    '@media (max-width:380px){#chanukah .ch-h{font-size:26px}#chanukah .ch-p{font-size:11px;letter-spacing:1.5px;white-space:nowrap}}' +
     '@media (max-width:330px){#chanukah .ch-dr{display:none}}';
 
   function show() {
