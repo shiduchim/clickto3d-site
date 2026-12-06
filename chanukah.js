@@ -136,10 +136,7 @@
   var theta = -14, anim = 0;
   function spin(svg, turns) {
     var g = svg.querySelector('.ch-dg');
-    var from = theta, last = -1, face;
-    try { last = +localStorage.getItem('ch-dreidel'); } catch (e) {}
-    do { face = Math.floor(Math.random() * 4); } while (face === last);   // a different letter each time
-    try { localStorage.setItem('ch-dreidel', face); } catch (e) {}
+    var from = theta, face = Math.floor(Math.random() * 4);   // random letter
     var to = -(Math.ceil(-from / 360) * 360 + 360 * turns + face * 90) - 14;   // land with one letter facing you
     var t0 = 0, dur = 4200;                               // fast start, long slow finish
     cancelAnimationFrame(anim);
