@@ -131,16 +131,19 @@
     '<stop offset=".45" stop-color="#FBF6E6"/><stop offset="1" stop-color="#D6CDAE"/></linearGradient>' +
     '<linearGradient id="ch-fshade" x1="0" y1="0" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/>' +
     '<stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>' +
-    '<g class="ch-dg">' + drawDreidel(-20) + '</g></svg>';
+    '<g class="ch-dg">' + drawDreidel(-14) + '</g></svg>';
 
-  var theta = -20, anim = 0;
+  var theta = -14, anim = 0;
   function spin(svg, turns) {
     var g = svg.querySelector('.ch-dg');
-    var from = theta, face = Math.floor(Math.random() * 4);
-    var to = -(Math.ceil(-from / 360) * 360 + 360 * turns + face * 90) - 20;   // land showing one letter, turned a little
-    var t0 = 0, dur = 2600;
+    var from = theta, last = -1, face;
+    try { last = +localStorage.getItem('ch-dreidel'); } catch (e) {}
+    do { face = Math.floor(Math.random() * 4); } while (face === last);   // a different letter each time
+    try { localStorage.setItem('ch-dreidel', face); } catch (e) {}
+    var to = -(Math.ceil(-from / 360) * 360 + 360 * turns + face * 90) - 14;   // land with one letter facing you
+    var t0 = 0, dur = 4200;                               // fast start, long slow finish
     cancelAnimationFrame(anim);
-    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function ease(t) { return 1 - Math.pow(1 - t, 4); }
     function step(ts) {
       if (!t0) t0 = ts;
       var t = Math.min(1, (ts - t0) / dur);
