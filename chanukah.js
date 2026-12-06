@@ -154,7 +154,9 @@
     var dr = root.querySelector('.ch-dr');
     if (!dr || dr.wired) return;
     dr.wired = true;
-    dr.addEventListener('click', function () { spin(dr, 4); });
+    dr.addEventListener('pointerdown', function (e) {        // reacts at once, also while spinning
+      if (e.button === 0) { e.preventDefault(); spin(dr, 4); }
+    });
     dr.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(dr, 4); }
     });
@@ -174,7 +176,9 @@
     '#chanukah .ch-p{margin:2px 0 0;font-size:13px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:#BFD3F2}' +
     // Small dreidel standing on the same floor line as the menorah base
     '#chanukah .ch-menorah{width:190px;height:105px;flex:none}' +
-    '#chanukah .ch-dr{flex:none;align-self:flex-end;width:26.4px;height:35.2px;margin:0 -14px 2.3px 0;cursor:pointer;overflow:visible;outline-offset:4px}' +
+    '#chanukah .ch-dr{flex:none;align-self:flex-end;width:26.4px;height:35.2px;margin:0 -14px 2.3px 0;cursor:pointer;overflow:visible;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}' +
+    '#chanukah .ch-dr:focus-visible{outline:2px solid #DCE6FF;outline-offset:4px;border-radius:4px}' +
+    '#chanukah .ch-dg{pointer-events:none}' +   // the drawing changes every frame; the frame around it takes the clicks
     '@media (max-width:640px){#chanukah .ch-in{padding:8px 16px;gap:12px}#chanukah .ch-h{font-size:32px}' +
     '#chanukah .ch-p{font-size:13px}#chanukah .ch-menorah{width:130px;height:72px}#chanukah .ch-dr{width:22px;height:29.3px;margin-bottom:1.1px}}' +
     '@media (max-width:330px){#chanukah .ch-dr{display:none}}';
