@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ClickTo3D — Plan to 3D and plan to section for Revit</title>
-<meta name="description" content="Free Revit add-ins, approved on the Autodesk App Store. ClickTo3D: click any spot in a plan and a focused 3D view opens right there. ClickToSection: click and pull to open a section. Revit 2024–2027.">
+<meta name="description" content="Free Revit add-ins, approved on the Autodesk App Store. ClickTo3D: click any spot in a plan and a focused 3D view opens right there. ClickToSection: click and pull to open a section. ClickPrint: sheets and views to PDF or DWG in one click. Revit 2024–2027.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://clickto3d.com/">
@@ -36,6 +36,10 @@ img{max-width:100%}
 @media (max-width:640px){#upd-email{font-size:16px!important}}
 #upd-email::placeholder{color:var(--t2);opacity:1}
 footer a{padding:10px 0;margin:-10px 0}
+.cp-strip>div{flex:1 1 170px;display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:13px;line-height:1.4;color:var(--t2)}
+.cp-strip svg{flex:0 0 auto}
+#cp-more:hover,#cp-more[aria-expanded="true"]{background:var(--rb-hl)!important}
+#cp-more:focus:not(:focus-visible){outline:none}
 </style>
 <script type="application/ld+json">
 {
@@ -112,6 +116,29 @@ footer a{padding:10px 0;margin:-10px 0}
    "publisher": {
     "@id": "https://clickto3d.com/#org"
    }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://clickto3d.com/#clickprint",
+   "name": "ClickPrint",
+   "description": "Free add-in for Autodesk Revit. Select sheets or views in the Project Browser, click Click Print, and your PDF or DWG files are saved right away.",
+   "url": "https://clickto3d.com/#clickprint",
+   "image": "https://clickto3d.com/images/clickprint-main.jpg",
+   "applicationCategory": "DesignApplication",
+   "applicationSubCategory": "Autodesk Revit add-in",
+   "operatingSystem": "Windows",
+   "softwareRequirements": "Autodesk Revit 2024, 2025, 2026 or 2027",
+   "isAccessibleForFree": true,
+   "installUrl": "https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "url": "https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb"
+   },
+   "publisher": {
+    "@id": "https://clickto3d.com/#org"
+   }
   }
  ]
 }
@@ -135,6 +162,11 @@ footer a{padding:10px 0;margin:-10px 0}
 <p style="margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: var(--t2); max-width: 440px">ClickToSection is a free Revit add-in. Click a point in a plan, pull the mouse the way you want to look, and a section opens right there.</p>
 <div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center"><a href="https://marketplace.autodesk.com/apps/6b952ef1-09b6-43fa-8c2a-86a231e1e734?priceId=ba0c6133-6d43-480c-9b76-529bf7c9b9df" target="_blank" rel="noopener" style="display: inline-block; padding: 12px 24px; background: #4F6596; color: #FFFFFF; border: 1px solid #4F6596; border-bottom-color: #3E5280; border-radius: 4px; text-decoration: none; font-size: 15px">Get it free on Autodesk App Store</a><a href="https://marketplace.autodesk.com/apps/6b952ef1-09b6-43fa-8c2a-86a231e1e734?priceId=ba0c6133-6d43-480c-9b76-529bf7c9b9df" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--bd); background: var(--card); border-radius: 4px; padding: 5px 12px; text-decoration: none; font-size: 13px; color: var(--tx)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="var(--ac)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Approved by Autodesk · Autodesk App Store</a></div>
 <p style="margin: 14px 0 0"><span style="font-size: 13px; color: var(--t2)">Free · Revit 2024 · 2025 · 2026 · 2027</span></p></div><div style="flex: 1.4 1 560px"><div style="border: 1px solid var(--bd); border-radius: 4px; overflow: hidden; background: var(--card)"><img src="images/clicktosection-2d-to-section.jpg" width="1400" height="580" loading="lazy" alt="ClickToSection Revit add-in: a click in a 2D Revit floor plan, the mouse pulled in one direction, and the section view that opens there" style="display: block; width: 100%; height: auto"></div><div style="margin-top: 16px; display: flex; align-items: stretch; background: var(--card); border: 1px solid var(--bd); border-radius: 4px; overflow: hidden"><div style="flex: 0 0 auto; width: 116px; padding: 18px 0 18px; text-align: center; color: var(--tx); background: var(--rb-panel); border-right: 1px solid var(--bd)" role="img" aria-label="The ClickToSection button on the Revit ribbon"><svg width="30" height="44" viewBox="-20 -20 520 780" aria-hidden="true" style="display: block; margin: 0 auto"><path d="M150 25H45V715H150" fill="none" stroke="var(--tx)" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"></path><polygon points="157,187 467,368 157,552" fill="#6A82B4"></polygon></svg><div style="margin-top: 14px; font-size: 13px">ClickToSection</div><svg width="9" height="5" viewBox="0 0 13 8" aria-hidden="true" style="display: block; margin: 26px auto 0"><path d="M0 0 H13 L6.5 8 Z" fill="var(--tx)"></path></svg></div><p style="margin: 0; padding: 0 20px; align-self: center; font-size: 14px; color: var(--t2); line-height: 1.6">Launch from the Add-Ins ribbon. Esc or right-click cancels.<br>In Settings you can change the section size, units and the direction marker.</p></div></div></section>
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px"><div style="border-top: 1px solid var(--ln)"></div></div>
+<section id="clickprint" style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center"><div style="flex: 1 1 420px"><h2 class="hero-h" style="margin: 28px 0 0; font-size: 68px; white-space: nowrap; line-height: 0.98; font-weight: 600; letter-spacing: -0.03em">Sheets to PDF.<br><span style="color: var(--t2)">One click.</span></h2>
+<p style="margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: var(--t2); max-width: 440px">ClickPrint is a free Revit add-in. Select sheets or views in the Project Browser, click Click Print, and your PDF or DWG files are saved right away. No print dialogs, no print setup.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center"><a href="https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb" target="_blank" rel="noopener" style="display: inline-block; padding: 12px 24px; background: #4F6596; color: #FFFFFF; border: 1px solid #4F6596; border-bottom-color: #3E5280; border-radius: 4px; text-decoration: none; font-size: 15px">Get it free on Autodesk App Store</a><a href="https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--bd); background: var(--card); border-radius: 4px; padding: 5px 12px; text-decoration: none; font-size: 13px; color: var(--tx)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="var(--ac)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Approved by Autodesk · Autodesk App Store</a></div>
+<p style="margin: 14px 0 0"><span style="font-size: 13px; color: var(--t2)">Free · Revit 2024 · 2025 · 2026 · 2027</span></p></div><div style="flex: 1.4 1 560px"><div style="border: 1px solid var(--bd); border-radius: 4px; overflow: hidden; background: var(--card)"><img src="images/clickprint-main.jpg" width="1400" height="788" loading="lazy" alt="ClickPrint Revit add-in: select views or sheets in the Project Browser, click Click Print on the ribbon, and Project1.pdf is saved" style="display: block; width: 100%; height: auto"><div class="cp-strip" style="display: flex; flex-wrap: wrap; border-top: 1px solid var(--bd)"><div><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8l11 4.5-4.6 1.6L13.8 19z" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.5 2.5v3M1.5 6.5h3M2.8 2.8l2 2M9.5 2.8l-1.6 1.6" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round"/></svg><span>Select sheets<br>or views</span></div><div><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8.5l4.5 4.5v14.5H6z" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linejoin="round"/><path d="M14.5 2.5V7H19" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12.5h7M9 16h7" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round"/></svg><span>One click to<br>PDF or DWG</span></div><div><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 4.8-3.4 8.6-8 10-4.6-1.4-8-5.2-8-10v-6z" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.3 12l2.6 2.6 4.9-5.2" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Do quality work<br>faster and easier</span></div></div></div><div style="margin-top: 16px; display: flex; align-items: stretch; background: var(--card); border: 1px solid var(--bd); border-radius: 4px; overflow: hidden"><button type="button" id="cp-more" aria-expanded="false" aria-controls="cp-options" aria-label="The ClickPrint button on the Revit ribbon. Show the three switches" style="flex: 0 0 auto; width: 100px; padding: 18px 0 18px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; color: var(--tx); background: var(--rb-panel); border: 0; border-right: 1px solid var(--bd); border-radius: 0; font: inherit; cursor: pointer"><img src="images/clickprint-icon.png" width="33" height="44" alt="" style="display: block; margin: 0 auto"><div style="margin-top: 14px; font-size: 13px">ClickPrint</div><svg width="9" height="5" viewBox="0 0 13 8" aria-hidden="true" style="display: block; margin: 26px auto 0"><path d="M0 0 H13 L6.5 8 Z" fill="var(--tx)"></path></svg></button><p style="margin: 0; padding: 14px 20px; align-self: center; font-size: 14px; color: var(--t2); line-height: 1.6">Launch from the Add-Ins ribbon, a keyboard shortcut or the Quick Access Toolbar.<br>Three switches set the output: Joined | Separate, Picked | Sheets, PDF | DWG.<br>In Settings you can choose the save folder, what happens after export and the DWG options.</p></div></div><div id="cp-options" hidden style="flex: 1 1 100%; margin-top: -24px; border: 1px solid var(--bd); border-radius: 4px; overflow: hidden; background: var(--card)"><img src="images/clickprint-options.jpg" width="1400" height="788" loading="lazy" alt="Three switches, one click each: Joined or Separate, Picked or Sheets, PDF or DWG" style="display: block; width: 100%; height: auto"></div></section>
 <section id="updates" style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 64px">
 <div style="border-top: 1px solid var(--ln); padding-top: 40px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start">
 <div><h2 style="margin: 0 0 6px; font-size: 18px; font-weight: 600">Get notified about new apps</h2><p style="margin: 0; font-size: 14px; color: var(--t2)">One email when something new is released.</p></div>
@@ -144,6 +176,9 @@ footer a{padding:10px 0;margin:-10px 0}
 
 </main><footer style="margin-top: auto; border-top: 1px solid var(--ln); background: var(--bar)"><div style="max-width: 1280px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; font-size: 13px; color: var(--t2)"><span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><span>© 2026 ClickTo3D</span><a href="mailto:clickto3d@gmail.com" style="color: var(--t2)">clickto3d@gmail.com</a></span><span style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="https://marketplace.autodesk.com/publisher-profile/868633d6-5856-45ad-a542-d5235d129a65" target="_blank" rel="noopener" style="color: var(--t2)">Autodesk App Store</a><a href="/privacy" style="color: var(--t2)">Privacy</a></span></div></footer>
 </div>
+<script>
+(function(){var b=document.getElementById("cp-more"),o=document.getElementById("cp-options");b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",open);o.hidden=!open;});})();
+</script>
 <script>
 // Paste your Apps Script web app URL here (ends with /exec)
 const SIGNUP_URL = "https://script.google.com/macros/s/AKfycbzZq75J_xw1zSpodVH5QQy82oSCxKLtQIjtAy95Q-0P6LUMwNj8iG_-0K3bpYJmjohZhg/exec";
