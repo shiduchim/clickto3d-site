@@ -22,6 +22,7 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | Country blocking | ❌ Not set up — owner asked (Iran, hostile Arab countries, Russia). Needs Cloudflare; see to-dos. |
 | Privacy list page | ✅ https://clickto3d.com/privacy — single footer link, lists ClickTo3D / ClickToSection / ClickPrint |
 | ClickPrint policy | ✅ https://clickto3d.com/clickprint/privacy-policy (for the ClickPrint listing; help planned at `/clickprint/help`) |
+| ClickPrint on home page | ✅ Dec 8 — third equal main product section under ClickToSection (`#clickprint`), links to https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb. JSON-LD SoftwareApplication added, meta description mentions it. |
 | SEO (Nov 25) | ✅ JSON-LD, own descriptions, trailing-slash canonicals, sitemap resubmitted (5 pages), indexing requested for /, /privacy, /privacy-policy/, /clickprint/privacy-policy/ |
 | Email sign-up | ✅ Works end to end, no duplicates, works with multiple Google accounts |
 | Google Search Console | ✅ Domain verified (auto, via existing TXT), sitemap submitted, indexing requested |
@@ -87,6 +88,8 @@ If GitHub's DNS check is stuck: Settings → Pages → Remove domain → re-add 
 | `privacy.html` | Privacy list page at `/privacy` (single footer link) → ClickTo3D, ClickToSection, ClickPrint policies. |
 | `clickprint/privacy-policy/index.html` | ClickPrint privacy policy (URL used in its Autodesk listing — never move it). |
 | `images/clickto3d-2d-to-3d.jpg` | Hero graphic, 1400px wide, ~95 KB. Title area cropped off; equal top/bottom margins. |
+| `images/clickprint-main.jpg` | ClickPrint steps graphic, 1400×910, ~90 KB, shown whole (lazy). Icon strip built into the bottom of the image to match the other two graphics. |
+| `images/clickprint-icon.png` | ClickPrint ribbon icon, 99×132 (shown 33×44). |
 | `images/clicktosection-2d-to-section.jpg` | ClickToSection graphic, 1400×580, ~74 KB, cropped from `clicktosection-og.jpg` the same way (lazy-loaded). |
 | `clicktosection/privacy-policy/index.html` | ClickToSection privacy policy (URL used in its Autodesk listing — never move it). |
 | `favicon.svg` | Logo (light colors). |
@@ -129,6 +132,11 @@ secondary box):
   "Launch from the Add-Ins ribbon. Esc or right-click cancels. / In Settings you can change the section size, units and the direction marker."
 
 Page title: "ClickTo3D — Plan to 3D and plan to section for Revit"; description names both free add-ins.
+
+**ClickPrint section** (below ClickToSection, thin line above, same layout): "Sheets to PDF." / "One click."; "ClickPrint is a free Revit
+add-in. Select sheets or views in the Project Browser, click Click Print, and your PDF or DWG files are saved right away. No print
+dialogs, no print setup."; same button, badge, versions. Right: steps graphic; ribbon bar = ClickPrint icon, "ClickPrint", ▾ +
+"Three switches set the output:" and three lines Joined ⇄ Separate / Picked ⇄ Sheets / PDF ⇄ DWG.
 
 **Get notified about new apps:** "One email when something new is released." + email box + "Notify me" (outlined
 slate, like the add-in's Save button), grouped on the left.
@@ -200,7 +208,7 @@ The owner deliberately does **not** want to mention Google Sheets, who has acces
 
 ## 9. Open to-dos
 
-- [ ] Search Console: URL Inspection → `https://clickto3d.com/` → Request indexing (home page changed Nov 26 to show ClickToSection).
+- [ ] Search Console: URL Inspection → `https://clickto3d.com/` → Request indexing (home page changed Nov 26 for ClickToSection and Dec 8 for ClickPrint).
 - [ ] Country blocking (owner asked Nov 27: Iran, hostile Arab countries, Russia). GitHub Pages can't do it; Jetserver DNS
       can't either (visitors never pass through it). Plan: free Cloudflare account (clickto3d@gmail.com) → add
       clickto3d.com → check imported DNS records (4 GitHub A records, `www` CNAME, Google TXT) → switch nameservers at

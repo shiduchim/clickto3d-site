@@ -163,3 +163,8 @@ Refinements to C, in order:
 - Spin: fast start, long slow finish so the letters can be read, stops facing front on a random letter (owner: random, may repeat). Click/tap spins again.
 - Dec 6, round 2: owner asked for a nicer Hebrew heading (idea from chabad.org, but not their colours): no stars or snow, just text; picked Noto Sans Hebrew (Google, open source) in one warm yellow. Dreidel 10% bigger, always spins on open, clicks while spinning keep it going.
 - Dec 7–8, fixes after going live: clicks while spinning were lost (the drawing is redrawn every frame, so the pressed shape vanished) → the SVG frame takes the click on pointer-down, drawing has pointer-events:none. A focus square showed on click → outline only for keyboard (:focus-visible). On small phones the Hebrew wrapped to two right-aligned lines → one line, left-aligned, 26px under 380px, 22px under 340px (menorah a bit smaller there); dreidel kept on every size (owner).
+
+## ClickPrint section (Dec 8, 2026)
+- Third equal product section added under ClickToSection, same layout. Owner supplied the steps graphic, the "Three switches" graphic and the icon.
+- The icon strip was first done in HTML under the picture; changed to a strip built into the image so it matches the ClickTo3D / ClickToSection graphics.
+- Switch text: boxed two-option chips looked cluttered → plain three lines "A ⇄ B". The ▾ dropdown showing the "Three switches" graphic was dropped. The Settings line and the Launch line were removed at the owner's request.
