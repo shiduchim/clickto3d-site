@@ -9,7 +9,7 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 
 ---
 
-## 1. Current state (Nov 30, 2026)
+## 1. Current state (Dec 8, 2026)
 
 | Item | Status |
 |---|---|
@@ -30,7 +30,8 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | Sign-up hardening (Nov 30) | ✅ Backend stores values as plain text (no formula injection), Source fixed to `clickto3d.com`; redeployed as new version, same URL, tested |
 | Small phones (Nov 30) | ✅ ClickToSection heading 40px under 380px wide (no sideways scroll at 320px) |
 | Shabbat & holiday mode (Dec 2) | ✅ `shabbat.js` closes every page, Israel time/dates: Shabbat Fri 12:00 → Sat 24:00; each Yom Tov from 12:00 the day before → 24:00; all day on Chol Hamoed, Purim, Shushan Purim, Tisha B'Av. Shabbat/Yom Tov: dark screen + silver candlesticks; other days: white page, no candles; Purim colourful; Tisha B'Av Western Wall photo. Crawlers see the normal page. Preview with `?shabbat=1` (or `rh`, `yk`, `sukkot`, `shemini`, `pesach`, `shavuot`, `cmsukkot`, `cmpesach`, `purim`, `shushan`, `tishabav`). |
-| Chanukah banner (Dec 6) | ✅ `chanukah.js`: navy bar on every page with menorah (lights counted by Israel date, new light at 17:00) and a small spinning dreidel (נ ג ה ש). Shows 24 Kislev → end of the 8th day. Preview `?chanukah=0..8`. |
+| Chanukah banner (Dec 6–8) | ✅ Live, comes back by itself every year. `chanukah.js`: navy bar on every page — "חנוכה שמח" (Noto Sans Hebrew Black, one warm yellow, text only) + small "HAPPY CHANUKAH!", Chabad-style menorah (lights counted by Israel date, new light at 17:00, shamash always lit) and a small dreidel (נ ג ה ש) on the menorah's floor line. Dreidel spins on open, every click/tap (also mid-spin) spins it again, stops facing front on a random letter. Shows 24 Kislev → end of the 8th day. Small phones: heading stays on one line, left-aligned, smaller text; dreidel kept. Preview `?chanukah=0..8`. |
+| Visitor analytics | ❌ Dropped for now (owner, Dec 2). Would need Google Analytics set up in the owner's Google account. |
 
 `clicktosection/` holds the ClickToSection privacy policy and favicon; `images/clicktosection-og.jpg` is its original
 graphic (with title) and `images/clicktosection-2d-to-section.jpg` the cropped version used on the home page.
@@ -210,6 +211,7 @@ The owner deliberately does **not** want to mention Google Sheets, who has acces
 - [ ] ClickPrint help page at `/clickprint/help` (when owner sends content).
 - [ ] Optional (need owner OK): custom 404 page; dark-mode favicon; 1200×630 og image; phone-readable hero graphic captions.
 - [ ] Watch Search Console for "clickto3d" impressions.
+- [ ] Next Chanukah (24 Kislev 5788, Dec 2027): glance at the banner on the first evening; it turns on and off by itself, nothing to deploy.
 
 - [ ] Unpublish old Google Sites page (sites.google.com/view/clickto3d-com).
 - [ ] Optional: verify domain in GitHub account (profile → Settings → Pages → Add a domain; one TXT record in Jetserver).
