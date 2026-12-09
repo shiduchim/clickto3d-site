@@ -2,7 +2,7 @@
 
 ## What this is
 Website for three free Revit add-ins (Revit 2024–2027), all published on the Autodesk App Store and shown as **equal main products** on the home page: **ClickTo3D** (plan → 3D), **ClickToSection** (plan → section, live since Nov 26, 2026) and **ClickPrint** (sheets/views → PDF or DWG, on the home page since Dec 8, 2026). Site/brand name stays ClickTo3D.
-Owner: Eliyahu (BIM designer, builds Revit tools). Support email: clickto3d@gmail.com.
+Owner: Eliyahu (BIM designer, builds Revit tools). Support / contact email on the site: info@clickto3d.com (changed Dec 9, 2026; Google account for sheet, Search Console etc. is still clickto3d@gmail.com).
 
 ## Hosting
 - GitHub Pages, repo `shiduchim/clickto3d-site`, branch `main`, folder `/ (root)`, "Deploy from a branch".
@@ -43,9 +43,9 @@ Owner: Eliyahu (BIM designer, builds Revit tools). Support email: clickto3d@gmai
 - ClickPrint section (`#clickprint`, below ClickToSection, thin line above, same layout): "Sheets to PDF." / "One click.", "ClickPrint is a free Revit add-in. Select sheets or views in the Project Browser, click Click Print, and your PDF or DWG files are saved right away. No print dialogs, no print setup.", same button/badge/versions line. Ribbon bar: ClickPrint icon + "ClickPrint" + ▾ (not clickable), text only "Three switches set the output:" then three lines Joined ⇄ Separate / Picked ⇄ Sheets / PDF ⇄ DWG (⇄ in accent). Owner rejected: boxed chip buttons (cluttered), a dropdown with the "Three switches" graphic, a Settings line, the Launch line.
 - Under the graphic: boxed bar with the real-proportion ribbon button (icon, "ClickTo3D", small centered ▼) + text: "Launch from the Add-Ins ribbon, a hotkey, or a programmed mouse button. In Settings you can change the default box size and 3D view name."
 - "Get notified about new apps": heading, email box and button grouped together on the left.
-- Footer: © 2026 ClickTo3D · clickto3d@gmail.com · Autodesk App Store (publisher profile) · one "Privacy" link → `/privacy`.
+- Footer: © 2026 ClickTo3D · info@clickto3d.com · Autodesk App Store (publisher profile) · one "Privacy" link → `/privacy`.
 - SEO: home has JSON-LD (Organization, WebSite, one SoftwareApplication per add-in) + og:site_name; each page has its own description, self-canonical with trailing slash for folder pages (`/privacy-policy/`), sitemap uses the same. Update sitemap `lastmod` when a page changes.
-- Privacy section 5 says only: we collect the email you enter; unsubscribe by writing to clickto3d@gmail.com. Never mention Google Sheets or who can access data.
+- Privacy section 5 says only: we collect the email you enter; unsubscribe by writing to info@clickto3d.com. Never mention Google Sheets or who can access data.
 
 ## Email sign-up ("Notify me")
 - Frontend posts to a Google Apps Script web app (URL in `index.html`, `SIGNUP_URL`).
