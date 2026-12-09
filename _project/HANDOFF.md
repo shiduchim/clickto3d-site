@@ -23,6 +23,8 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | Privacy list page | ✅ https://clickto3d.com/privacy — single footer link, lists ClickTo3D / ClickToSection / ClickPrint |
 | ClickPrint policy | ✅ https://clickto3d.com/clickprint/privacy-policy (for the ClickPrint listing; help planned at `/clickprint/help`) |
 | ClickPrint on home page | ✅ Dec 8 — third equal main product section under ClickToSection (`#clickprint`), links to https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb. JSON-LD SoftwareApplication added, meta description mentions it. |
+| Contact email (Dec 9) | ✅ All pages, policies and JSON-LD use info@clickto3d.com (MX → Google). Google account for sheet/Search Console stays clickto3d@gmail.com. |
+| ClickToPNG policy (Dec 9) | ✅ https://clickto3d.com/clicktopng/privacy-policy (owner's text; for its Autodesk listing), listed on /privacy and in sitemap. Email appears once, in Contact. |
 | SEO (Nov 25) | ✅ JSON-LD, own descriptions, trailing-slash canonicals, sitemap resubmitted (5 pages), indexing requested for /, /privacy, /privacy-policy/, /clickprint/privacy-policy/ |
 | Email sign-up | ✅ Works end to end, no duplicates, works with multiple Google accounts |
 | Google Search Console | ✅ Domain verified (auto, via existing TXT), sitemap submitted, indexing requested |
