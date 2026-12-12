@@ -9,7 +9,7 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 
 ---
 
-## 1. Current state (Dec 8, 2026)
+## 1. Current state (Dec 12, 2026)
 
 | Item | Status |
 |---|---|
@@ -20,8 +20,9 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | ClickToSection on home page | ✅ Nov 26 — equal main product section under ClickTo3D, links to its listing: https://marketplace.autodesk.com/apps/6b952ef1-09b6-43fa-8c2a-86a231e1e734?priceId=ba0c6133-6d43-480c-9b76-529bf7c9b9df |
 | Speed (Nov 27) | ✅ PageSpeed Insights mobile: 100 Performance / 100 Accessibility / 100 Best Practices / 100 SEO. LCP 1.2 s, CLS 0, page ≈ 186 KB. Nothing to change. |
 | Country blocking | ❌ Not set up — owner asked (Iran, hostile Arab countries, Russia). Needs Cloudflare; see to-dos. |
-| Privacy list page | ✅ https://clickto3d.com/privacy — single footer link, lists ClickTo3D / ClickToSection / ClickPrint |
+| Privacy list page | ✅ https://clickto3d.com/privacy — single footer link, lists ClickTo3D / ClickToSection / ClickPrint / ClickToPNG |
 | ClickPrint policy | ✅ https://clickto3d.com/clickprint/privacy-policy (for the ClickPrint listing; help planned at `/clickprint/help`) |
+| ClickPrint icon fix (Dec 9) | ✅ `clickprint-icon.png` made transparent outside its outline (white corner showed in dark mode). |
 | ClickPrint on home page | ✅ Dec 8 — third equal main product section under ClickToSection (`#clickprint`), links to https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb. JSON-LD SoftwareApplication added, meta description mentions it. |
 | Contact email (Dec 9) | ✅ All pages, policies and JSON-LD use info@clickto3d.com (MX → Google). Google account for sheet/Search Console stays clickto3d@gmail.com. |
 | ClickToPNG policy (Dec 9) | ✅ https://clickto3d.com/clicktopng/privacy-policy (owner's text; for its Autodesk listing), listed on /privacy and in sitemap. Email appears once, in Contact. |
@@ -52,7 +53,8 @@ graphic (with title) and `images/clicktosection-2d-to-section.jpg` the cropped v
 | Search | Google Search Console, domain property `clickto3d.com` (clickto3d@gmail.com) |
 | ClickToSection listing | https://marketplace.autodesk.com/apps/6b952ef1-09b6-43fa-8c2a-86a231e1e734?priceId=ba0c6133-6d43-480c-9b76-529bf7c9b9df |
 | ClickTo3D listing | https://marketplace.autodesk.com/apps/c0fd3725-27a5-4e44-8148-366f50634eae?priceId=07099ece-b33a-4eb6-adb0-7833f87040a1 |
-| Support email | clickto3d@gmail.com |
+| Contact email on the site | info@clickto3d.com (since Dec 9; mail via Google, MX → smtp.google.com) |
+| Google account (sheet, Apps Script, Search Console) | clickto3d@gmail.com |
 
 Tip for the sheet: bookmark it with `?authuser=clickto3d@gmail.com` added to the URL so it always opens in the
 right Google account.
@@ -87,8 +89,9 @@ If GitHub's DNS check is stuck: Settings → Pages → Remove domain → re-add 
 |---|---|
 | `index.html` | Whole home page. Inline CSS with CSS variables for light/dark mode. Sign-up script at the bottom. |
 | `privacy-policy/index.html` | Official ClickTo3D Privacy Policy. **URL is in the Autodesk listing — never move it.** |
-| `privacy.html` | Privacy list page at `/privacy` (single footer link) → ClickTo3D, ClickToSection, ClickPrint policies. |
+| `privacy.html` | Privacy list page at `/privacy` (single footer link) → ClickTo3D, ClickToSection, ClickPrint, ClickToPNG policies. |
 | `clickprint/privacy-policy/index.html` | ClickPrint privacy policy (URL used in its Autodesk listing — never move it). |
+| `clicktopng/privacy-policy/index.html` | ClickToPNG privacy policy (Dec 9, owner's own text; URL for its Autodesk listing — never move it). Email only once, in Contact. |
 | `images/clickto3d-2d-to-3d.jpg` | Hero graphic, 1400px wide, ~95 KB. Title area cropped off; equal top/bottom margins. |
 | `images/clickprint-main.jpg` | ClickPrint steps graphic, 1400×910, ~90 KB, shown whole (lazy). Icon strip built into the bottom of the image to match the other two graphics. |
 | `images/clickprint-icon.png` | ClickPrint ribbon icon, 99×132 (shown 33×44). |
@@ -143,7 +146,7 @@ dialogs, no print setup."; same button, badge, versions. Right: steps graphic; r
 **Get notified about new apps:** "One email when something new is released." + email box + "Notify me" (outlined
 slate, like the add-in's Save button), grouped on the left.
 
-**Footer (all pages):** "© 2026 ClickTo3D" · clickto3d@gmail.com · Autodesk App Store (publisher profile) · Privacy (→ `/privacy`).
+**Footer (all pages):** "© 2026 ClickTo3D" · info@clickto3d.com · Autodesk App Store (publisher profile) · Privacy (→ `/privacy`).
 
 ---
 
@@ -202,7 +205,7 @@ stop these emails" and set Status to `unsubscribed` when asked.
 Section 1–4 = the owner's official ClickTo3D policy (add-in collects nothing; settings stored locally:
 square size, height above/below level, units, view name). Section 5 "This Website and Email Updates" says **only**:
 > If you choose to sign up for updates on this website, we collect the email address you enter.
-> You can unsubscribe at any time by writing to clickto3d@gmail.com.
+> You can unsubscribe at any time by writing to info@clickto3d.com.
 
 The owner deliberately does **not** want to mention Google Sheets, who has access, or promises like "never shared".
 
@@ -225,7 +228,10 @@ The owner deliberately does **not** want to mention Google Sheets, who has acces
 
 - [ ] Unpublish old Google Sites page (sites.google.com/view/clickto3d-com).
 - [ ] Optional: verify domain in GitHub account (profile → Settings → Pages → Add a domain; one TXT record in Jetserver).
-- [ ] Optional: domain email (e.g. updates@clickto3d.com) before larger email campaigns.
+- [x] Domain email: info@clickto3d.com is live (Dec 9). Send it a test email to confirm it arrives.
+- [ ] Change the contact email on the Autodesk listings / publisher profile to info@clickto3d.com if they still show the Gmail address.
+- [ ] Put `https://clickto3d.com/clicktopng/privacy-policy` in the ClickToPNG Autodesk listing; when it is published, add ClickToPNG to the home page (same layout as the others) — needs listing URL, graphic and icon from the owner.
+- [ ] Search Console: request indexing for `/clicktopng/privacy-policy/`.
 - [ ] Optional: short demo GIF/video; Hebrew version for Israeli campaign.
 - [ ] Future: multi-app company site ("Mikdsh") using the developer-sidebar layout (see `HISTORY.md` §2 and `design-mockups/`).
 

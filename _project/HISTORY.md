@@ -168,3 +168,8 @@ Refinements to C, in order:
 - Third equal product section added under ClickToSection, same layout. Owner supplied the steps graphic, the "Three switches" graphic and the icon.
 - The icon strip was first done in HTML under the picture; changed to a strip built into the image so it matches the ClickTo3D / ClickToSection graphics.
 - Switch text: boxed two-option chips looked cluttered → plain three lines "A ⇄ B". The ▾ dropdown showing the "Three switches" graphic was dropped. The Settings line and the Launch line were removed at the owner's request.
+
+## Contact email, ClickToPNG policy, icon fix (Dec 9, 2026)
+- Contact email on every page, policy and JSON-LD changed from clickto3d@gmail.com to info@clickto3d.com. The Google account itself is unchanged.
+- ClickToPNG privacy policy added at /clicktopng/privacy-policy with the owner's text. Owner asked for the email to appear once only, so section 4 says "use the contact details below".
+- ClickPrint ribbon icon had an opaque white background in the folded corner; it showed as a white square in dark mode. Made it transparent.
