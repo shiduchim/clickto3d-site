@@ -9,7 +9,7 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 
 ---
 
-## 1. Current state (Dec 12, 2026)
+## 1. Current state (Dec 15, 2026)
 
 | Item | Status |
 |---|---|
@@ -23,6 +23,8 @@ The short rules for Claude live in `/CLAUDE.md` at the repo root; this file is t
 | Privacy list page | ✅ https://clickto3d.com/privacy — single footer link, lists ClickTo3D / ClickToSection / ClickPrint / ClickToPNG |
 | ClickPrint policy | ✅ https://clickto3d.com/clickprint/privacy-policy (for the ClickPrint listing; help planned at `/clickprint/help`) |
 | ClickPrint icon fix (Dec 9) | ✅ `clickprint-icon.png` made transparent outside its outline (white corner showed in dark mode). |
+| App cards (Dec 15) | ✅ Each app on the home page is in its own card (8px corners) with a thin grey title bar showing only the app name. Replaced the thin lines between apps. |
+| ClickMarkup policy (Dec 12) | ✅ https://clickto3d.com/clickmarkup/privacy-policy (owner's text), listed on /privacy and in sitemap. |
 | ClickPrint on home page | ✅ Dec 8 — third equal main product section under ClickToSection (`#clickprint`), links to https://marketplace.autodesk.com/apps/9d1ca4ef-8762-41ce-8172-5057254da8eb. JSON-LD SoftwareApplication added, meta description mentions it. |
 | Contact email (Dec 9) | ✅ All pages, policies and JSON-LD use info@clickto3d.com (MX → Google). Google account for sheet/Search Console stays clickto3d@gmail.com. |
 | ClickToPNG policy (Dec 9) | ✅ https://clickto3d.com/clicktopng/privacy-policy (owner's text; for its Autodesk listing), listed on /privacy and in sitemap. Email appears once, in Contact. |
@@ -128,7 +130,7 @@ drawn at real proportions (icon, "ClickTo3D", small centered ▼, ribbon-grey ba
 "Launch from the Add-Ins ribbon, a hotkey, or a programmed mouse button. / In Settings you can change the default
 box size and 3D view name."
 
-**ClickToSection section** (below ClickTo3D, after a thin line; same layout — it is an equal main product, not a
+**ClickToSection section** (below ClickTo3D, in its own card; same layout — it is an equal main product, not a
 secondary box):
 - H2 styled like the H1: "Plan to section." / "Click and pull." (68px so it stays on one line; 44px on phones)
 - "ClickToSection is a free Revit add-in. Click a point in a plan, pull the mouse the way you want to look, and a section opens right there."
@@ -138,7 +140,7 @@ secondary box):
 
 Page title: "ClickTo3D — Plan to 3D and plan to section for Revit"; description names both free add-ins.
 
-**ClickPrint section** (below ClickToSection, thin line above, same layout): "Sheets to PDF." / "One click."; "ClickPrint is a free Revit
+**ClickPrint section** (below ClickToSection, own card, same layout): "Sheets to PDF." / "One click."; "ClickPrint is a free Revit
 add-in. Select sheets or views in the Project Browser, click Click Print, and your PDF or DWG files are saved right away. No print
 dialogs, no print setup."; same button, badge, versions. Right: steps graphic; ribbon bar = ClickPrint icon, "ClickPrint", ▾ +
 "Three switches set the output:" and three lines Joined ⇄ Separate / Picked ⇄ Sheets / PDF ⇄ DWG.
@@ -168,7 +170,7 @@ Based on the add-in's Settings window (full guide: `_project/reference/EK_Revit_
 | logo outline / spokes / fill / strokes | #1447D0 / #7FA0E6 / #7389BB / #0D2E84 | #8FB0FF / #6F87C2 / #7D95CC / #DCE6FF |
 | main button | #4F6596, white text | same |
 
-Font: Segoe UI (system-ui fallback). Corners 4px. No gradients. Max content width 1280px for every section so edges
+Font: Segoe UI (system-ui fallback). Corners 4px (app cards 8px, with a grey title bar holding the app name). No gradients. Max content width 1280px for every section so edges
 line up. Dark mode follows the visitor's system setting (`prefers-color-scheme`).
 
 ---
@@ -231,7 +233,8 @@ The owner deliberately does **not** want to mention Google Sheets, who has acces
 - [x] Domain email: info@clickto3d.com is live (Dec 9). Send it a test email to confirm it arrives.
 - [ ] Change the contact email on the Autodesk listings / publisher profile to info@clickto3d.com if they still show the Gmail address.
 - [ ] Put `https://clickto3d.com/clicktopng/privacy-policy` in the ClickToPNG Autodesk listing; when it is published, add ClickToPNG to the home page (same layout as the others) — needs listing URL, graphic and icon from the owner.
-- [ ] Search Console: request indexing for `/clicktopng/privacy-policy/`.
+- [ ] Search Console: request indexing for `/clicktopng/privacy-policy/` and `/clickmarkup/privacy-policy/`.
+- [ ] Put `https://clickto3d.com/clickmarkup/privacy-policy` in the ClickMarkup Autodesk listing.
 - [ ] Optional: short demo GIF/video; Hebrew version for Israeli campaign.
 - [ ] Future: multi-app company site ("Mikdsh") using the developer-sidebar layout (see `HISTORY.md` §2 and `design-mockups/`).
 
